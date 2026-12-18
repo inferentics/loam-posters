@@ -3,264 +3,518 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Speed Check · Loam</title>
-<meta name="description" content="3 solved steps. Right or wrong? Beat the clock. A 20-second game by Loam.">
-<meta property="og:title" content="Speed Check ⚡ Right or wrong?">
-<meta property="og:description" content="3 solved steps. Tap right or wrong. How fast are you?">
-<meta name="theme-color" content="#16182B">
+<title>What kind of exam-taker are you? · Loam</title>
+<meta name="description" content="6 taps. 45 seconds. Find your exam hero, then fix what's costing you marks with worksheets from Loam.">
+<meta property="og:title" content="Which exam hero are you?">
+<meta property="og:description" content="6 taps. 45 seconds. Zero studying. Find your exam hero.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FBF8F2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Caveat:wght@600;700&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Caveat:wght@700&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#16182B; --paper:#FBF8F2; --yellow:#FFD84D; --red:#D93A26; --blue:#2E5BBA; --indigo:#3B3FA8; --purple:#4B2C91; --muted:#5A5E78; --green:#1E9E61; }
+  :root {
+    --ink: #16182B; --muted: #5A5E78; --paper: #FBF8F2; --red: #D93A26; --yellow: #FFD84D;
+    --g1: #2E5BBA; --g2: #3B3FA8; --g3: #4B2C91;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html, body { height: 100%; }
-  body { font-family: 'Inter', system-ui, sans-serif; background: var(--ink); color: var(--ink); display: flex; justify-content: center; overflow: hidden; }
-  .app { position: relative; width: 100%; max-width: 460px; height: 100dvh; display: flex; flex-direction: column; background: var(--paper); background-image: radial-gradient(circle, rgba(22,24,43,0.09) 1.3px, transparent 1.6px); background-size: 22px 22px; overflow: hidden; }
-  .view { flex: 1; display: none; flex-direction: column; padding: 22px 20px 24px; overflow-y: auto; }
-  .view.on { display: flex; }
-  .grot { font-family: 'Bricolage Grotesque', sans-serif; letter-spacing: -0.02em; }
-  .wordmark { font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: 26px; line-height: 1; background: linear-gradient(90deg, var(--blue), var(--indigo) 55%, var(--purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif; color: var(--ink);
+    background: var(--paper);
+    background-image: radial-gradient(circle, rgba(22,24,43,0.10) 1.3px, transparent 1.6px);
+    background-size: 22px 22px;
+    min-height: 100dvh; display: flex; justify-content: center;
+  }
+  .app { width: 100%; max-width: 460px; padding: 20px 20px 28px; display: flex; flex-direction: column; min-height: 100dvh; }
+  header { display: flex; justify-content: space-between; align-items: center; }
+  .wordmark {
+    font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: 32px; line-height: 1;
+    background: linear-gradient(90deg, var(--g1), var(--g2) 55%, var(--g3));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .pill { font-size: 12px; font-weight: 600; border: 1.5px solid var(--ink); border-radius: 99px; padding: 5px 11px; background: #fff; }
 
-  /* intro */
-  #intro .pen { margin-top: 30px; font-family: 'Caveat', cursive; font-size: 28px; color: var(--red); transform: rotate(-2deg); display: inline-block; }
-  #intro h1 { margin-top: 4px; font-size: 48px; line-height: .96; font-weight: 800; }
-  #intro h1 .mark { background: linear-gradient(180deg, transparent 58%, var(--yellow) 58%, var(--yellow) 92%, transparent 92%); padding: 0 3px; }
-  #intro .lead { margin-top: 12px; font-size: 16.5px; line-height: 1.45; color: var(--muted); }
-  .rules { margin-top: 18px; display: grid; gap: 8px; }
-  .rules div { display: flex; gap: 10px; align-items: center; background: #fff; border: 1.5px solid rgba(22,24,43,.1); border-radius: 12px; padding: 11px 13px; font-size: 15px; font-weight: 600; }
-  .rules span { font-size: 20px; }
-  #intro label { display: block; margin-top: 24px; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .classes { margin-top: 9px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .classes button { border: 2px solid var(--ink); background: #fff; border-radius: 14px; padding: 14px 0; font: 800 18px 'Bricolage Grotesque', sans-serif; color: var(--ink); box-shadow: 0 4px 0 var(--ink); cursor: pointer; }
-  .classes button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
-  .note { margin-top: auto; padding-top: 18px; text-align: center; font-size: 12.5px; color: var(--muted); }
+  .screen { display: none; flex: 1; flex-direction: column; animation: in .35s ease both; }
+  .screen.on { display: flex; }
+  @keyframes in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
-  /* countdown */
-  #count { align-items: center; justify-content: center; background: var(--ink); color: #fff; }
-  #count .n { font: 800 140px 'Bricolage Grotesque', sans-serif; line-height: 1; animation: zoom .8s ease both; }
-  @keyframes zoom { from { transform: scale(1.6); opacity: 0; } 40% { opacity: 1; } to { transform: scale(.9); opacity: .9; } }
+  h1, h2, .big { font-family: 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -0.02em; }
+  .pen { font-family: 'Caveat', cursive; color: var(--red); font-size: 24px; transform: rotate(-2deg); display: inline-block; }
+  .mark { background: linear-gradient(180deg, transparent 58%, var(--yellow) 58%, var(--yellow) 92%, transparent 92%); padding: 0 3px; }
 
-  /* play */
-  .hud { display: flex; align-items: center; gap: 10px; }
-  .hud .q { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .timer { margin-left: auto; font: 800 26px 'Bricolage Grotesque', sans-serif; font-variant-numeric: tabular-nums; background: var(--ink); color: var(--yellow); padding: 4px 12px; border-radius: 12px; min-width: 92px; text-align: center; }
-  .pips { margin-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .pips i { height: 6px; border-radius: 6px; background: rgba(22,24,43,.12); }
-  .pips i.y { background: var(--green); } .pips i.n { background: var(--red); } .pips i.cur { background: var(--ink); }
-  .card { margin-top: 22px; background: #fff; border-radius: 20px; border: 1.5px solid rgba(22,24,43,.1); box-shadow: 0 14px 30px rgba(22,24,43,.10); padding: 20px 18px 22px; animation: in .3s ease both; }
-  @keyframes in { from { opacity: 0; transform: translateY(14px) rotate(-1deg); } to { opacity: 1; transform: none; } }
-  .card .subj { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: #EEF0FF; color: var(--indigo); padding: 4px 10px; border-radius: 99px; }
-  .card .ask { margin-top: 12px; font-size: 14px; color: var(--muted); font-weight: 600; }
-  .card .step { margin-top: 10px; padding: 12px 14px 14px; border-radius: 12px; background-image: repeating-linear-gradient(180deg, transparent 0 31px, rgba(46,91,186,.16) 31px 32px); font-family: 'Caveat', cursive; font-size: 31px; line-height: 1.05; color: #1E3A8A; }
-  .card.ok { border-color: var(--green); box-shadow: 0 0 0 3px rgba(30,158,97,.2), 0 14px 30px rgba(22,24,43,.10); }
-  .card.bad { border-color: var(--red); box-shadow: 0 0 0 3px rgba(217,58,38,.2), 0 14px 30px rgba(22,24,43,.10); animation: shake .35s ease; }
-  @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-  .fb { margin-top: 12px; font-size: 15px; line-height: 1.4; padding: 10px 12px; border-radius: 12px; }
-  .fb.ok { background: #E8F6EE; color: #11603B; } .fb.bad { background: #FFF0EC; color: #9A2A18; }
-  .btns { margin-top: auto; padding-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .btns button { border: 0; border-radius: 18px; padding: 22px 0; font: 800 22px 'Bricolage Grotesque', sans-serif; cursor: pointer; }
-  .btns .yes { background: var(--green); color: #fff; box-shadow: 0 5px 0 #126b40; }
-  .btns .no { background: var(--red); color: #fff; box-shadow: 0 5px 0 #8f2416; }
-  .btns button:active { transform: translateY(4px); box-shadow: none; }
-  .btns button:disabled { opacity: .45; }
+  .btn {
+    display: block; width: 100%; border: 0; cursor: pointer; text-align: center; text-decoration: none;
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 21px;
+    padding: 18px 20px; border-radius: 16px; color: #fff;
+    background: linear-gradient(135deg, var(--g1), var(--g2) 50%, var(--g3));
+    box-shadow: 0 5px 0 #2a1f63; transition: transform .08s, box-shadow .08s;
+  }
+  .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #2a1f63; }
+  .btn.alt { background: #fff; color: var(--ink); border: 2px solid var(--ink); box-shadow: 0 5px 0 var(--ink); }
+  .btn.alt:active { box-shadow: 0 1px 0 var(--ink); }
+  .btn.small { font-size: 17px; padding: 14px; }
+  .btn.green { background: #25A55F; box-shadow: 0 5px 0 #17703f; }
+  .btn.green:active { box-shadow: 0 1px 0 #17703f; }
 
-  /* result */
-  #done .pen { margin-top: 20px; font-family: 'Caveat', cursive; font-size: 26px; color: var(--red); transform: rotate(-2deg); display: inline-block; }
-  .stats { margin-top: 8px; background: #fff; border: 1.5px solid rgba(22,24,43,.1); border-radius: 18px; padding: 18px; box-shadow: 0 12px 28px rgba(22,24,43,.08); }
-  .stats .k { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .stats .title { margin-top: 4px; font: 800 32px 'Bricolage Grotesque', sans-serif; line-height: 1.02; letter-spacing: -0.02em; }
-  .grid { margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .grid div { background: #F6F5F1; border-radius: 12px; padding: 10px; }
-  .grid b { display: block; font: 800 24px 'Bricolage Grotesque', sans-serif; font-variant-numeric: tabular-nums; }
-  .grid span { font-size: 12px; color: var(--muted); font-weight: 600; }
-  .tease { margin-top: 14px; background: var(--ink); color: #fff; border-radius: 18px; padding: 16px 18px; font-size: 15.5px; line-height: 1.45; }
-  .tease h3 { font: 800 21px 'Bricolage Grotesque', sans-serif; line-height: 1.15; margin-bottom: 6px; }
-  .tease h3 span { color: var(--yellow); }
-  .new { display: inline-block; background: var(--yellow); color: var(--ink); font-size: 10.5px; font-weight: 700; letter-spacing: .08em; padding: 2px 7px; border-radius: 99px; vertical-align: 1px; }
-  .cta { display: block; margin-top: 14px; text-align: center; text-decoration: none; background: var(--yellow); color: var(--ink); font: 800 20px 'Bricolage Grotesque', sans-serif; padding: 17px; border-radius: 14px; box-shadow: 0 4px 0 #b8961d; }
-  .two { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .ghost { border: 2px solid var(--ink); background: #fff; color: var(--ink); border-radius: 13px; padding: 12px; font: 800 15.5px 'Bricolage Grotesque', sans-serif; box-shadow: 0 3px 0 var(--ink); cursor: pointer; }
+  /* ---------- quiz ---------- */
+  .intro { margin-top: 18px; overflow: hidden; max-height: 200px; transition: max-height .4s ease, opacity .3s, margin .4s; }
+  .intro.gone { max-height: 0; opacity: 0; margin-top: 0; }
+  .intro h1 { font-size: 30px; line-height: 1; font-weight: 800; margin-top: 2px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { background: #fff; border: 1px solid rgba(22,24,43,.1); border-radius: 99px; padding: 5px 10px; font-size: 12.5px; font-weight: 600; }
+  .vs { margin-top: 14px; background: var(--ink); color: #fff; border-radius: 14px; padding: 11px 14px; font-size: 14.5px; font-weight: 600; display: none; align-items: center; gap: 10px; }
+  .vs.on { display: flex; }
+  .vs span { font-size: 26px; }
+
+  .progress { margin-top: 20px; display: flex; gap: 6px; }
+  .progress i { flex: 1; height: 6px; border-radius: 9px; background: rgba(22,24,43,.12); transition: background .3s; }
+  .progress i.done { background: var(--ink); }
+  .qnum { margin-top: 18px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; }
+  .qnum .x2 { color: var(--red); letter-spacing: .04em; }
+  #qtext { margin-top: 6px; font-size: 30px; line-height: 1.06; font-weight: 800; }
+  .opts { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .opt {
+    background: #fff; border: 2px solid rgba(22,24,43,.1); border-radius: 18px; padding: 15px 12px 14px;
+    cursor: pointer; text-align: left; font: inherit; color: inherit; min-height: 128px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: transform .12s, border-color .12s, background .12s, opacity .2s;
+    animation: optIn .38s cubic-bezier(.2,1.4,.4,1) both;
+  }
+  .opt:nth-child(2) { animation-delay: .05s; } .opt:nth-child(3) { animation-delay: .1s; } .opt:nth-child(4) { animation-delay: .15s; }
+  @keyframes optIn { from { opacity: 0; transform: translateY(14px) scale(.94); } to { opacity: 1; transform: none; } }
+  .opt:active { transform: scale(.95); }
+  .opt.picked { border-color: var(--ink); background: var(--yellow); animation: pop .4s cubic-bezier(.2,1.6,.4,1) both; }
+  .opts.done .opt:not(.picked) { opacity: .35; }
+  @keyframes pop { 0% { transform: scale(.92); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+  .opt .e { font-size: 38px; line-height: 1; }
+  .opt .t { margin-top: 10px; font-size: 15.5px; font-weight: 600; line-height: 1.25; }
+  .opt .t b { display: block; font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 800; }
+  .opt .t small { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+
+  .react {
+    margin: 18px auto 0; align-self: center; text-align: center;
+    font-family: 'Caveat', cursive; color: var(--red); font-size: 30px; line-height: 1.1;
+    opacity: 0; transform: translateY(8px) rotate(-2deg) scale(.9); transition: opacity .2s, transform .3s cubic-bezier(.2,1.6,.4,1);
+    min-height: 34px;
+  }
+  .react.on { opacity: 1; transform: rotate(-2deg) scale(1); }
+
+  /* ---------- loading ---------- */
+  #loading { justify-content: center; align-items: center; text-align: center; gap: 18px; }
+  .spin { font-size: 92px; line-height: 1; height: 110px; display: flex; align-items: center; justify-content: center; }
+  .spin span { animation: flip .25s ease both; display: inline-block; }
+  @keyframes flip { from { transform: rotateY(90deg) scale(.7); opacity: .3; } to { transform: none; opacity: 1; } }
+  #loading h2 { font-size: 28px; font-weight: 800; }
+  .lbar { width: 80%; height: 12px; border-radius: 99px; background: rgba(22,24,43,.1); overflow: hidden; }
+  .lbar i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--g1), var(--g3)); transition: width 2s cubic-bezier(.4,0,.2,1); }
+  .lstep { font-size: 15px; color: var(--muted); font-weight: 600; min-height: 20px; }
+
+  /* ---------- result ---------- */
+  #result { gap: 16px; padding-top: 18px; }
+  .rcard {
+    border-radius: 24px; padding: 22px 22px 22px; color: #fff; position: relative; overflow: hidden;
+    background: linear-gradient(150deg, var(--g1), var(--g2) 50%, var(--g3));
+    box-shadow: 0 16px 34px rgba(46,45,140,.28);
+    animation: land .6s cubic-bezier(.2,1.4,.4,1) both;
+  }
+  @keyframes land { from { transform: scale(.85) rotate(-2deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  .rcard .you { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #CFD1F3; }
+  .rtop { display: flex; align-items: center; gap: 14px; margin: 12px 0 4px; }
+  .rcard .remoji { font-size: 60px; line-height: 1; }
+  .rcard h2 { font-size: 33px; line-height: 1; font-weight: 800; }
+  .hero { margin-top: 12px; background: rgba(255,255,255,.12); border-radius: 14px; padding: 11px 13px; font-size: 15px; line-height: 1.4; color: #fff; }
+  .hero b { color: var(--yellow); }
+  .rcard .desc { margin-top: 10px; font-size: 16px; line-height: 1.45; color: #E4E5FA; }
+  .rcard .slabel { margin-top: 14px; font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--yellow); }
+  .rcard .slabel + .desc { margin-top: 4px; }
+  .meter { margin-top: 8px; display: grid; gap: 7px; }
+  .meter div { display: grid; grid-template-columns: 26px 1fr 40px; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #E4E5FA; }
+  .meter em { font-style: normal; font-size: 18px; }
+  .meter span { height: 9px; border-radius: 99px; background: rgba(255,255,255,.16); overflow: hidden; }
+  .meter span i { display: block; height: 100%; width: 0; background: var(--yellow); border-radius: 99px; transition: width 1s cubic-bezier(.2,1,.3,1) .3s; }
+  .meter div.me span i { background: #fff; }
+  .meter strong { text-align: right; }
+  .crowd { margin-top: 14px; font-size: 13.5px; color: #CFD1F3; }
+  .crowd small { opacity: .75; }
+
+  .compare { background: #fff; border: 2px solid var(--ink); border-radius: 18px; padding: 14px 16px; display: none; }
+  .compare.on { display: block; }
+  .compare .pair { display: flex; align-items: center; justify-content: space-around; text-align: center; }
+  .compare .pair div { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .compare .pair div span { display: block; font-size: 40px; line-height: 1.1; }
+  .compare .pair div b { display: block; color: var(--ink); font-size: 15px; }
+  .compare .vsx { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; color: var(--red); }
+  .compare p { text-align: center; margin-top: 8px; font-family: 'Caveat', cursive; color: var(--red); font-size: 24px; }
+
+  .fix { background: #fff; border-radius: 18px; padding: 16px 18px; border: 1px solid rgba(22,24,43,.1); }
+  .fix b { display: block; font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
+  .fix p { font-size: 16px; line-height: 1.45; }
+  .fix.next { border: 2px solid var(--ink); }
+  .fix.next b { color: var(--g2); }
+  .cta { background: var(--ink); color: #fff; border-radius: 18px; padding: 18px; }
+  .cta h3 { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 22px; line-height: 1.1; }
+  .cta h3 .free { background: var(--yellow); color: var(--ink); font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .08em; padding: 3px 8px; border-radius: 99px; vertical-align: 4px; margin-left: 4px; }
+  .cta p { margin: 6px 0 14px; font-size: 15px; color: #C9CBE0; line-height: 1.4; }
+  .cta .btn { background: var(--yellow); color: var(--ink); box-shadow: 0 5px 0 #b8961d; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 99px; font-size: 14px; opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 20; }
   .toast.on { opacity: 1; }
+  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+  footer { margin-top: auto; padding-top: 22px; text-align: center; font-size: 12.5px; color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
+<canvas id="confetti"></canvas>
 <div class="app">
-
-  <section class="view on" id="intro">
+  <header>
     <div class="wordmark">Loam</div>
-    <span class="pen">quick, no thinking too hard ↓</span>
-    <h1 class="grot">Speed <span class="mark">Check</span>&nbsp;⚡</h1>
-    <p class="lead">3 solved steps. Is each one right or wrong? Beat the clock.</p>
-    <div class="rules">
-      <div><span>👀</span>Read the handwritten step</div>
-      <div><span>✅</span>Tap Right or Wrong — fast</div>
-      <div><span>📊</span>Get your stats card</div>
+    <div class="pill">CBSE · Class 9–12</div>
+  </header>
+
+  <!-- QUIZ (opens straight away) -->
+  <section class="screen on" id="quiz">
+    <div class="vs" id="vsBanner"><span id="vsEmoji"></span><div id="vsText"></div></div>
+    <div class="intro" id="intro">
+      <span class="pen">45-second game ↓</span>
+      <h1>Which <span class="mark">exam hero</span> are you?</h1>
+      <div class="chips"><span class="chip">👆 6 taps</span><span class="chip">⏱️ 45 sec</span><span class="chip">🧠 zero studying</span><span class="chip">✅ no wrong answers</span></div>
     </div>
-    <label>Pick your class to start</label>
-    <div class="classes" id="classes"></div>
-    <p class="note">Nothing is saved · Loam by Inferentics</p>
+    <div class="progress" id="prog"></div>
+    <div class="qnum"><span id="qnum">Question 1 of 6</span><span class="x2" id="x2"></span></div>
+    <h2 id="qtext"></h2>
+    <div class="opts" id="opts"></div>
+    <div class="react" id="react"></div>
   </section>
 
-  <section class="view" id="count"><div class="n" id="cn">3</div></section>
-
-  <section class="view" id="play">
-    <div class="hud"><div class="wordmark" style="font-size:22px">Loam</div><div class="q" id="qn">Step 1 of 3</div><div class="timer" id="timer">0.0s</div></div>
-    <div class="pips" id="pips"><i></i><i></i><i></i></div>
-    <div id="slot"></div>
-    <div class="btns"><button class="yes" id="yes">✓ Right</button><button class="no" id="no">✗ Wrong</button></div>
+  <!-- LOADING -->
+  <section class="screen" id="loading">
+    <div class="spin" id="spin"></div>
+    <h2>Scanning your exam DNA…</h2>
+    <div class="lbar"><i id="lbar"></i></div>
+    <div class="lstep" id="lstep"></div>
   </section>
 
-  <section class="view" id="done">
-    <div class="wordmark">Loam</div>
-    <span class="pen">your stats card ↓</span>
-    <div class="stats">
-      <div class="k">Speed Check · Class <span id="rc"></span></div>
-      <div class="title" id="rt"></div>
-      <div class="grid">
-        <div><b id="ra"></b><span>Correct</span></div>
-        <div><b id="rtime"></b><span>Total time</span></div>
-        <div><b id="ravg"></b><span>Per step</span></div>
+  <!-- RESULT -->
+  <section class="screen" id="result">
+    <div class="rcard">
+      <div class="you">Your exam hero</div>
+      <div class="rtop"><div class="remoji" id="remoji"></div><h2 id="rname"></h2></div>
+      <div class="hero" id="rhero"></div>
+      <div class="slabel">Your strength</div>
+      <p class="desc" id="rdesc"></p>
+      <div class="slabel">Your superpower mix</div>
+      <div class="meter" id="meter"></div>
+      <div class="crowd" id="crowd"></div>
+    </div>
+    <div class="compare" id="compare">
+      <div class="pair">
+        <div><span id="cYou"></span><b id="cYouN"></b>You</div>
+        <div class="vsx">VS</div>
+        <div><span id="cFr"></span><b id="cFrN"></b>Your friend</div>
       </div>
+      <p id="cLine"></p>
     </div>
-    <div class="tease">
-      <h3>These are your <span>game</span> stats.<br>Your <span>exam</span> stats are waiting.</h3>
-      Loam reads your real answer sheets, shows where every mark went, and builds worksheets for exactly that. <span class="new">NEW</span>
+    <div class="row">
+      <button class="btn green small" id="share">📲 Share to Status</button>
+      <button class="btn alt small" id="challenge">⚔️ Challenge a friend</button>
     </div>
-    <a class="cta" href="https://dps.inferentics.com/login">See my real stats →</a>
-    <div class="two"><button class="ghost" id="share">Share stats</button><button class="ghost" id="again">Play again</button></div>
+    <div class="fix"><b>What's holding marks back</b><p id="rgrow"></p></div>
+    <div class="fix next"><b>Your next step</b><p id="rfix"></p></div>
+    <div class="cta">
+      <h3>Loam builds worksheets for exactly this <span class="free">NEW</span></h3>
+      <p>Loam reads your real answer sheet and builds worksheets from <i>your</i> mistakes.</p>
+      <a class="btn" href="https://dps.inferentics.com/login" id="ctaBtn">Get my worksheets →</a>
+    </div>
+    <button class="btn alt small" id="again">↻ Play again</button>
   </section>
 
+  <footer>Loam by Inferentics</footer>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
-  const BANK = {
-    junior: [
-      { s: 'Maths', t: '(a + b)² = a² + b²', ok: false, fix: 'It\'s a² + 2ab + b² — the middle term is missing.' },
-      { s: 'Maths', t: '2x + 6 = 14 → 2x = 8 → x = 4', ok: true, fix: 'Every step checks out.' },
-      { s: 'Maths', t: '3² × 3³ = 3⁶', ok: false, fix: 'Add the powers: 3² × 3³ = 3⁵.' },
-      { s: 'Maths', t: '(−3)² = −9', ok: false, fix: '(−3)² = (−3) × (−3) = 9.' },
-      { s: 'Maths', t: 'Area, r = 7 cm: 22/7 × 7 × 7 = 154 cm²', ok: true, fix: 'Formula, substitution and unit — all there.' },
-      { s: 'Science', t: 'Speed = 100 m ÷ 20 s = 5 m/s', ok: true, fix: 'Right value, right unit.' },
-      { s: 'Science', t: 'I = V/R = 5 V ÷ 10 Ω = 2 A', ok: false, fix: '5 ÷ 10 = 0.5, so I = 0.5 A.' },
-      { s: 'Science', t: 'Zn + 2HCl → ZnCl₂ + O₂', ok: false, fix: 'Metal + acid gives hydrogen: ZnCl₂ + H₂.' },
-      { s: 'Science', t: 'Mass of 2 mol CO₂ = 2 × 44 = 88 g', ok: true, fix: 'Correct — 44 g/mol × 2.' }
-    ],
-    senior: [
-      { s: 'Physics', t: 'F = ma = 2 kg × 3 m/s² = 6 N', ok: true, fix: 'Spot on, unit included.' },
-      { s: 'Physics', t: '6 Ω ∥ 3 Ω: 1/R = 1/6 + 1/3 → R = 3 Ω', ok: false, fix: '1/R = 1/2, so R = 2 Ω.' },
-      { s: 'Chemistry', t: 'n = 36 g ÷ 18 g/mol = 2 mol', ok: true, fix: 'Mass ÷ molar mass — correct.' },
-      { s: 'Chemistry', t: 'Oxidation state of Mn in KMnO₄ = −7', ok: false, fix: 'It\'s +7: (+1) + x + 4(−2) = 0.' },
-      { s: 'Maths', t: 'd/dx (sin x²) = cos x²', ok: false, fix: 'Chain rule: 2x cos x².' },
-      { s: 'Maths', t: '| 3 2 ; 4 5 | = 15 − 8 = 7', ok: true, fix: 'Correct determinant.' },
-      { s: 'Biology', t: 'Krebs cycle takes place in the cytoplasm', ok: false, fix: 'It\'s the mitochondrial matrix. Glycolysis is in the cytoplasm.' },
-      { s: 'Accountancy', t: 'Closing capital = 50,000 + 10,000 − 4,000 = ₹56,000', ok: true, fix: 'Profit added, drawings subtracted — correct.' },
-      { s: 'Accountancy', t: 'Depreciation is a cash expense', ok: false, fix: 'Depreciation is a non-cash expense.' },
-      { s: 'Economics', t: 'TR is maximum when MR = 0', ok: true, fix: 'Correct — TR peaks where MR is zero.' }
-    ]
+  const TYPES = {
+    S: { emoji: '🎯', name: 'The Precision Builder', hero: 'Iron Man', hemoji: '🦾',
+         line: 'Genius work. Just check every bolt.',
+         desc: 'You understand the concepts well. That\'s the hardest part, and you\'ve got it.',
+         grow: 'Small slips in signs, units or copying numbers cost you marks you\'ve already earned.',
+         fix: 'Keep the last 5 minutes for a quick re-check of signs, units and copied values.', crowd: 31 },
+    R: { emoji: '⏱️', name: 'The Pace Strategist', hero: 'The Flash', hemoji: '⚡',
+         line: 'You\'ve got the speed. Now pace the whole paper.',
+         desc: 'You give thoughtful, detailed answers and you don\'t rush your thinking.',
+         grow: 'Time runs out before the paper does, so questions you could answer stay blank.',
+         fix: 'Give each question a time budget. If one takes too long, move on and come back to it.', crowd: 27 },
+    C: { emoji: '🔍', name: 'The Deep Learner', hero: 'Batman', hemoji: '🦇',
+         line: 'Needing to know why is your superpower.',
+         desc: 'You remember methods and steps well, and you put real effort in.',
+         grow: 'When a question is framed differently, the "why" behind the steps matters most.',
+         fix: 'After each chapter, try explaining it in your own words, as if you\'re teaching a friend.', crowd: 22 },
+    L: { emoji: '📅', name: 'The Steady Planner', hero: 'Wonder Woman', hemoji: '🛡️',
+         line: 'She trained every single day. A little daily practice makes you unstoppable.',
+         desc: 'You have real ability, and you can perform under pressure.',
+         grow: 'Leaving revision to the end makes it hard to cover everything properly.',
+         fix: '15 focused minutes a day adds up to much more than one long session the night before.', crowd: 20 }
   };
-  const N = 3;
+  const ORDER = ['S', 'R', 'C', 'L'];
+
+  // option: [emoji, text, type, reaction, sub?]
+  const QUESTIONS = [
+    { q: 'Exam starts. First thing you do?', o: [
+      ['📖', 'Read the whole paper first', 'S', 'Planner brain. Respect 📋'],
+      ['✍️', 'Jump straight into Q1', 'R', 'Zero hesitation. Speedrun on ⚡'],
+      ['🎯', 'Hunt for the easy ones', 'C', 'Smart. Bank the points first 🎯'],
+      ['😬', 'Stare at it and take a deep breath', 'L', 'Breathing counts as a strategy 😮‍💨'] ] },
+    { q: 'Pick your exam-day hero:', o: [
+      ['🦾', 'Iron Man', 'S', 'Genius mode: ON 🦾', 'the genius who checks every detail'],
+      ['⚡', 'The Flash', 'R', 'Gone in a flash ⚡', 'the fastest one in the room'],
+      ['🦇', 'Batman', 'C', 'Ah, a thinker. Noted 🦇', 'the detective who needs to know why'],
+      ['🛡️', 'Wonder Woman', 'L', 'Fearless. Love to see it 🛡️', 'strong, fearless, ready for any battle'] ] },
+    { q: 'Study break. You come back after…', o: [
+      ['☕', 'Exactly 10 minutes. Chai, done.', 'S', 'Your chai is proud of you ☕'],
+      ['🍜', '2 minutes. Maggi in one hand, book in the other.', 'R', 'Multitasking legend 🍜'],
+      ['💭', 'Who knows. Got lost thinking about one question.', 'C', 'Curious mind spotted 💭'],
+      ['📱', '"Just one reel"… 45 minutes later', 'L', 'We\'ve all been there 😅'] ] },
+    { q: 'Last 10 minutes. You are…', w: 2, o: [
+      ['😎', 'Done, checking signs and units', 'S', 'Calm and in control 😎'],
+      ['⏰', 'Still writing Q18', 'R', 'Pen is literally on fire 🔥'],
+      ['👀', 'Re-reading answers I\'m unsure about', 'C', 'Detective mode 🔍'],
+      ['🤞', 'Filling in my best guesses', 'L', 'Fortune favours the brave 🤞'] ] },
+    { q: 'Answer sheet comes back. Your exam villain was…', o: [
+      ['✏️', 'The silly slip', 'S', 'That minus sign has a lot to answer for ✏️', 'one minus sign, gone'],
+      ['⏰', 'The clock', 'R', 'The clock: undefeated villain ⏰', 'questions I never reached'],
+      ['❓', 'The tricky question', 'C', 'Plot-twist questions, ugh ❓', 'didn\'t look like the textbook'],
+      ['📅', 'The syllabus', 'L', 'Surprise chapter! Classic 📅', '"wait, this chapter was in it??"'] ] },
+    { q: 'Your exam-week group chat is mostly…', o: [
+      ['✅', '"Is the answer 42? Just checking"', 'S', 'The official answer-checker ✅'],
+      ['🏃', '"Bro how did you finish??"', 'R', 'Everyone\'s asking that 🏃'],
+      ['🤔', '"Can someone explain why this works"', 'C', 'Asking the real questions 🤔'],
+      ['😂', 'Memes. Lots of memes.', 'L', 'Morale officer of the group 😂'] ] }
+  ];
+
   const $ = id => document.getElementById(id);
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
-  let cls, deck, i, res, seg, acc, tick, busy;
+  let step = 0, score = {}, keyPick = null, locked = false, result = null, resultKey = null;
+  const friend = (() => { const v = new URLSearchParams(location.search).get('vs'); return TYPES[v] ? v : null; })();
 
-  ['9', '10', '11', '12'].forEach(c => { const b = document.createElement('button'); b.textContent = c; b.onclick = () => start(+c); $('classes').appendChild(b); });
-  function show(id) { document.querySelectorAll('.view').forEach(v => v.classList.remove('on')); $(id).classList.add('on'); }
-  function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); }
-  function shuffle(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
-  function pickDeck(list) {
-    // at least one right and one wrong step in every game
-    for (;;) { const d = shuffle(list).slice(0, N); if (d.some(q => q.ok) && d.some(q => !q.ok)) return d; }
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+    $(id).classList.add('on');
+    window.scrollTo(0, 0);
   }
-  const secs = () => (acc + (seg ? performance.now() - seg : 0)) / 1000;
+  const buzz = ms => { if (navigator.vibrate) navigator.vibrate(ms); };
 
-  async function start(c) {
-    cls = c; i = 0; res = []; deck = pickDeck(BANK[c <= 10 ? 'junior' : 'senior']);
-    show('count');
-    for (const n of ['3', '2', '1']) { $('cn').textContent = n; $('cn').style.animation = 'none'; void $('cn').offsetWidth; $('cn').style.animation = ''; await sleep(650); }
-    show('play'); acc = 0; seg = 0;
-    clearInterval(tick); tick = setInterval(() => { $('timer').textContent = secs().toFixed(1) + 's'; }, 100);
-    render();
+  function renderQ() {
+    const Q = QUESTIONS[step];
+    $('qnum').textContent = `Question ${step + 1} of ${QUESTIONS.length}`;
+    $('x2').textContent = Q.w > 1 ? '★ counts double' : '';
+    $('qtext').textContent = Q.q;
+    [...$('prog').children].forEach((b, i) => b.classList.toggle('done', i < step));
+    $('react').classList.remove('on');
+    const opts = $('opts'); opts.innerHTML = ''; opts.classList.remove('done');
+    Q.o.forEach(([e, t, k, r, sub]) => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.innerHTML = sub
+        ? `<span class="e">${e}</span><span class="t"><b>${t}</b><small>${sub}</small></span>`
+        : `<span class="e">${e}</span><span class="t">${t}</span>`;
+      b.onclick = () => pick(b, k, Q.w || 1, r);
+      opts.appendChild(b);
+    });
+    locked = false;
   }
-  function render() {
-    const q = deck[i]; busy = false;
-    $('qn').textContent = 'Step ' + (i + 1) + ' of ' + N;
-    [...$('pips').children].forEach((p, k) => p.className = k < i ? (res[k] ? 'y' : 'n') : k === i ? 'cur' : '');
-    $('slot').innerHTML = `<div class="card" id="card"><span class="subj">${q.s}</span><div class="ask">Is this step right?</div><div class="step">${q.t}</div></div>`;
-    $('yes').disabled = $('no').disabled = false;
-    seg = performance.now();
-  }
-  async function answer(said) {
-    if (busy) return; busy = true;
-    acc += performance.now() - seg; seg = 0; $('timer').textContent = secs().toFixed(1) + 's';
-    $('yes').disabled = $('no').disabled = true;
-    const q = deck[i], ok = said === q.ok; res.push(ok);
-    if (navigator.vibrate) navigator.vibrate(ok ? 15 : [20, 40, 20]);
-    const card = $('card'); card.classList.add(ok ? 'ok' : 'bad');
-    card.insertAdjacentHTML('beforeend', `<div class="fb ${ok ? 'ok' : 'bad'}">${ok ? '✅ Nice!' : '❌ Not quite.'} ${q.ok ? 'This step is <b>right</b>.' : 'This step is <b>wrong</b>.'} ${q.fix}</div>`);
-    [...$('pips').children][i].className = ok ? 'y' : 'n';
-    i++;
-    if (i < N) { await sleep(ok ? 1100 : 1900); render(); }
-    else { clearInterval(tick); const total = secs(); await sleep(ok ? 1100 : 1900); finish(total); }
-  }
-  $('yes').onclick = () => answer(true);
-  $('no').onclick = () => answer(false);
 
-  let last = {};
-  function title(score, total) {
-    if (score === N && total < 12) return 'Lightning Checker\u00A0⚡';
-    if (score === N) return 'Sharp Checker\u00A0🎯';
-    if (score === 2) return 'Almost There\u00A0📈';
-    return 'Warming Up\u00A0🔥';
+  function pick(btn, k, w, reaction) {
+    if (locked) return; locked = true;
+    btn.classList.add('picked'); $('opts').classList.add('done');
+    score[k] = (score[k] || 0) + w;
+    if (w > 1) keyPick = k;
+    buzz(15);
+    $('intro').classList.add('gone');
+    $('react').textContent = reaction; $('react').classList.add('on');
+    setTimeout(() => {
+      step++;
+      if (step < QUESTIONS.length) renderQ(); else loading();
+    }, 1050);
   }
-  function finish(total) {
-    const play = total;
-    const score = res.filter(Boolean).length;
-    last = { score, play, t: title(score, play) };
-    $('rc').textContent = cls; $('rt').textContent = last.t;
-    $('ra').textContent = score + '/' + N; $('rtime').textContent = play.toFixed(1) + 's'; $('ravg').textContent = (play / N).toFixed(1) + 's';
-    show('done');
-  }
-  $('again').onclick = () => start(cls);
 
-  async function card() {
+  function pickResult() {
+    const best = Math.max(...Object.values(score));
+    const tied = Object.keys(score).filter(k => score[k] === best);
+    return tied.includes(keyPick) ? keyPick : tied[0];
+  }
+
+  function loading() {
+    resultKey = pickResult(); result = TYPES[resultKey];
+    show('loading');
+    const heroes = ORDER.map(k => TYPES[k].hemoji);
+    const steps = ['Counting chai breaks…', 'Checking your villain…', 'Measuring your speed…', 'Finding your hero…'];
+    let i = 0;
+    $('lbar').style.width = '0';
+    requestAnimationFrame(() => requestAnimationFrame(() => { $('lbar').style.width = '100%'; }));
+    const t = setInterval(() => {
+      $('spin').innerHTML = `<span>${heroes[i % 4]}</span>`;
+      $('lstep').textContent = steps[Math.floor(i / 3) % 4];
+      i++;
+    }, 170);
+    setTimeout(() => { clearInterval(t); finish(); }, 2200);
+  }
+
+  function finish() {
+    $('remoji').textContent = result.hemoji;
+    $('rname').textContent = result.name;
+    $('rhero').innerHTML = `${result.emoji} Like <b>${result.hero}</b>: "${result.line}"`;
+    $('rdesc').textContent = result.desc;
+    $('rgrow').textContent = result.grow;
+    $('rfix').textContent = result.fix;
+    $('crowd').innerHTML = `🌍 About ${result.crowd}% of players are ${result.hero} too <small>(just-for-fun number)</small>`;
+
+    const total = Object.values(score).reduce((a, b) => a + b, 0);
+    $('meter').innerHTML = ORDER.map(k => {
+      const p = Math.round(100 * (score[k] || 0) / total);
+      return `<div class="${k === resultKey ? 'me' : ''}"><em>${TYPES[k].hemoji}</em><span><i data-w="${p}"></i></span><strong>${p}%</strong></div>`;
+    }).join('');
+
+    if (friend) {
+      const f = TYPES[friend];
+      $('cYou').textContent = result.hemoji; $('cYouN').textContent = result.hero;
+      $('cFr').textContent = f.hemoji; $('cFrN').textContent = f.hero;
+      $('cLine').textContent = friend === resultKey ? 'Same hero! Study-buddy energy 🤝' : 'Different powers. Team up and cover each other\'s gaps 💪';
+      $('compare').classList.add('on');
+    }
+
+    show('result');
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      document.querySelectorAll('#meter i').forEach(i => i.style.width = i.dataset.w + '%');
+    }));
+    buzz([30, 40, 60]);
+    confetti();
+  }
+
+  function start() {
+    step = 0; score = {}; keyPick = null; result = null; resultKey = null;
+    $('prog').innerHTML = QUESTIONS.map(() => '<i></i>').join('');
+    renderQ(); show('quiz');
+  }
+
+  function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); }
+
+  // ---------- confetti ----------
+  function confetti() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const c = $('confetti'), x = c.getContext('2d');
+    const W = c.width = innerWidth * devicePixelRatio, H = c.height = innerHeight * devicePixelRatio;
+    c.style.width = innerWidth + 'px'; c.style.height = innerHeight + 'px';
+    const cols = ['#FFD84D', '#2E5BBA', '#4B2C91', '#D93A26', '#25A55F', '#ffffff'];
+    const s = devicePixelRatio;
+    const P = Array.from({ length: 130 }, () => ({
+      x: W / 2 + (Math.random() - .5) * W * .3, y: H * .35,
+      vx: (Math.random() - .5) * 16 * s, vy: (-Math.random() * 16 - 6) * s,
+      w: (6 + Math.random() * 6) * s, h: (8 + Math.random() * 8) * s,
+      r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[Math.floor(Math.random() * cols.length)]
+    }));
+    let f = 0;
+    (function tick() {
+      x.clearRect(0, 0, W, H);
+      P.forEach(p => {
+        p.vy += .45 * s; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore();
+      });
+      if (++f < 150) requestAnimationFrame(tick); else x.clearRect(0, 0, W, H);
+    })();
+  }
+
+  // ---------- story share card (1080 x 1920 PNG) ----------
+  async function makeCard() {
     await document.fonts.ready;
-    const c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
     const x = c.getContext('2d');
-    const g = x.createLinearGradient(0, 0, 1080, 1350); g.addColorStop(0, '#2E5BBA'); g.addColorStop(.55, '#3B3FA8'); g.addColorStop(1, '#4B2C91');
-    x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
-    x.fillStyle = '#FFD84D'; x.beginPath(); x.arc(990, 150, 220, 0, 7); x.fill();
-    x.fillStyle = '#fff'; x.font = '700 64px "Zilla Slab", Georgia, serif'; x.fillText('Loam', 90, 170);
-    x.font = '700 38px Inter, sans-serif'; x.fillStyle = 'rgba(255,255,255,.85)'; x.fillText('SPEED CHECK · CLASS ' + cls, 90, 370);
-    x.fillStyle = '#fff'; x.font = '800 100px "Bricolage Grotesque", sans-serif';
-    const y = wrap(x, last.t, 90, 495, 900, 108);
-    const box = (bx, val, lab) => { x.fillStyle = 'rgba(255,255,255,.12)'; rr(x, bx, y + 80, 280, 220, 36); x.fill();
-      x.fillStyle = '#FFD84D'; x.font = '800 84px "Bricolage Grotesque", sans-serif'; x.fillText(val, bx + 36, y + 200);
-      x.fillStyle = 'rgba(255,255,255,.85)'; x.font = '600 34px Inter, sans-serif'; x.fillText(lab, bx + 36, y + 260); };
-    box(90, last.score + '/' + N, 'Correct'); box(400, last.play.toFixed(1) + 's', 'Total time'); box(710, (last.play / N).toFixed(1) + 's', 'Per step');
-    x.fillStyle = '#FFD84D'; rr(x, 90, 1130, 900, 120, 60); x.fill();
-    x.fillStyle = '#16182B'; x.font = '800 46px "Bricolage Grotesque", sans-serif'; x.fillText('Think you\'re faster? Play on Loam →', 140, 1206);
+    const g = x.createLinearGradient(0, 0, 1080, 1920);
+    g.addColorStop(0, '#2E5BBA'); g.addColorStop(.5, '#3B3FA8'); g.addColorStop(1, '#4B2C91');
+    x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+    x.fillStyle = 'rgba(255,255,255,0.07)';
+    for (let i = 0; i < 1080; i += 44) for (let j = 0; j < 1920; j += 44) { x.beginPath(); x.arc(i + 22, j + 22, 3, 0, 7); x.fill(); }
+    const EMO = '"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
+    x.fillStyle = '#fff'; x.font = '700 70px "Zilla Slab", Georgia, serif'; x.fillText('Loam', 90, 190);
+    x.fillStyle = '#CFD1F3'; x.font = '600 40px Inter, sans-serif'; x.fillText('MY EXAM HERO IS…', 90, 380);
+    x.font = `240px ${EMO}`; x.fillText(result.hemoji, 80, 650);
+    x.fillStyle = '#FFD84D'; x.font = '800 92px "Bricolage Grotesque", sans-serif'; x.fillText(result.hero, 90, 800);
+    x.fillStyle = '#fff'; x.font = '800 64px "Bricolage Grotesque", sans-serif';
+    let y = wrap(x, result.name, 90, 900, 900, 70);
+    x.fillStyle = '#E4E5FA'; x.font = 'italic 500 42px Inter, sans-serif';
+    y = wrap(x, `"${result.line}"`, 90, y + 90, 880, 58);
+    x.fillStyle = '#FFD84D'; x.font = '700 34px Inter, sans-serif'; x.fillText('MY SUPERPOWER MIX', 90, y + 120);
+    const total = Object.values(score).reduce((a, b) => a + b, 0);
+    let by = y + 180;
+    ORDER.forEach(k => {
+      const p = (score[k] || 0) / total;
+      x.font = `48px ${EMO}`; x.fillStyle = '#fff'; x.fillText(TYPES[k].hemoji, 90, by + 16);
+      x.fillStyle = 'rgba(255,255,255,0.16)'; roundRect(x, 170, by - 14, 680, 30, 15); x.fill();
+      if (p > 0) { x.fillStyle = k === resultKey ? '#fff' : '#FFD84D'; roundRect(x, 170, by - 14, Math.max(30, 680 * p), 30, 15); x.fill(); }
+      x.fillStyle = '#fff'; x.font = '700 38px Inter, sans-serif'; x.fillText(Math.round(p * 100) + '%', 880, by + 12);
+      by += 84;
+    });
+    x.fillStyle = '#FFD84D'; roundRect(x, 90, 1650, 900, 170, 34); x.fill();
+    x.fillStyle = '#16182B'; x.font = '800 52px "Bricolage Grotesque", sans-serif';
+    x.fillText('Which hero are you? →', 140, 1728);
+    x.font = '600 34px Inter, sans-serif'; x.fillText(location.host || 'loam-exam-style.vercel.app', 140, 1786);
     return new Promise(r => c.toBlob(r, 'image/png'));
   }
-  function wrap(x, text, px, py, maxW, lh) { let line = ''; for (const w of text.split(' ')) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { x.fillText(line, px, py); line = w; py += lh; } else line = t; } x.fillText(line, px, py); return py; }
-  function rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+  function wrap(x, text, px, py, maxW, lh) {
+    const words = text.split(' '); let line = '';
+    for (const w of words) {
+      const t = line ? line + ' ' + w : w;
+      if (x.measureText(t).width > maxW && line) { x.fillText(line, px, py); line = w; py += lh; } else line = t;
+    }
+    x.fillText(line, px, py);
+    return py;
+  }
+  function roundRect(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
 
-  $('share').onclick = async () => {
-    const url = location.origin + location.pathname;
-    const text = `Speed Check: ${last.t} — ${last.score}/${N} in ${last.play.toFixed(1)}s. Think you're faster?`;
+  const baseUrl = () => location.origin + location.pathname;
+
+  async function share() {
+    const url = baseUrl();
+    const text = `My exam hero is ${result.hero} ${result.hemoji} (${result.name}). Which one are you? 45-sec game:`;
     try {
-      const blob = await card(), file = new File([blob], 'speed-check.png', { type: 'image/png' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: text + ' ' + url }); return; }
+      const blob = await makeCard();
+      const file = new File([blob], 'my-exam-hero.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], text: text + ' ' + url });
+        return;
+      }
       if (navigator.share) { await navigator.share({ text, url }); return; }
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'speed-check.png'; a.click();
-      toast('Stats saved — post it to your story!');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-exam-hero.png'; a.click();
+      toast('Card saved. Post it to your Status!');
     } catch (e) {
       if (e && e.name === 'AbortError') return;
       window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank');
     }
-  };
+  }
+
+  async function challenge() {
+    const url = baseUrl() + '?vs=' + resultKey;
+    const text = `I got ${result.hero} ${result.hemoji} in the exam hero game. Bet you can't guess yours. Play:`;
+    try {
+      if (navigator.share) { await navigator.share({ text, url }); return; }
+      window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank');
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+      try { await navigator.clipboard.writeText(text + ' ' + url); toast('Link copied. Send it to a friend!'); }
+      catch { window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank'); }
+    }
+  }
+
+  if (friend) {
+    const f = TYPES[friend];
+    $('vsEmoji').textContent = f.hemoji;
+    $('vsText').innerHTML = `Your friend got <b>${f.hero}</b>. Which hero are you?`;
+    $('vsBanner').classList.add('on');
+  }
+  $('again').onclick = () => { $('intro').classList.remove('gone'); start(); };
+  $('share').onclick = share;
+  $('challenge').onclick = challenge;
+  start();
 </script>
 </body>
 </html>
