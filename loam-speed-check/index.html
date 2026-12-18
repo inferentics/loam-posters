@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Speed Check · Loam</title>
+<meta name="description" content="3 solved steps. Right or wrong? Beat the clock. A 20-second game by Loam.">
+<meta property="og:title" content="Speed Check ⚡ Right or wrong?">
+<meta property="og:description" content="3 solved steps. Tap right or wrong. How fast are you?">
+<meta name="theme-color" content="#16182B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Caveat:wght@600;700&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#16182B; --paper:#FBF8F2; --yellow:#FFD84D; --red:#D93A26; --blue:#2E5BBA; --indigo:#3B3FA8; --purple:#4B2C91; --muted:#5A5E78; --green:#1E9E61; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: var(--ink); color: var(--ink); display: flex; justify-content: center; overflow: hidden; }
+  .app { position: relative; width: 100%; max-width: 460px; height: 100dvh; display: flex; flex-direction: column; background: var(--paper); background-image: radial-gradient(circle, rgba(22,24,43,0.09) 1.3px, transparent 1.6px); background-size: 22px 22px; overflow: hidden; }
+  .view { flex: 1; display: none; flex-direction: column; padding: 22px 20px 24px; overflow-y: auto; }
+  .view.on { display: flex; }
+  .grot { font-family: 'Bricolage Grotesque', sans-serif; letter-spacing: -0.02em; }
+  .wordmark { font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: 26px; line-height: 1; background: linear-gradient(90deg, var(--blue), var(--indigo) 55%, var(--purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* intro */
+  #intro .pen { margin-top: 30px; font-family: 'Caveat', cursive; font-size: 28px; color: var(--red); transform: rotate(-2deg); display: inline-block; }
+  #intro h1 { margin-top: 4px; font-size: 48px; line-height: .96; font-weight: 800; }
+  #intro h1 .mark { background: linear-gradient(180deg, transparent 58%, var(--yellow) 58%, var(--yellow) 92%, transparent 92%); padding: 0 3px; }
+  #intro .lead { margin-top: 12px; font-size: 16.5px; line-height: 1.45; color: var(--muted); }
+  .rules { margin-top: 18px; display: grid; gap: 8px; }
+  .rules div { display: flex; gap: 10px; align-items: center; background: #fff; border: 1.5px solid rgba(22,24,43,.1); border-radius: 12px; padding: 11px 13px; font-size: 15px; font-weight: 600; }
+  .rules span { font-size: 20px; }
+  #intro label { display: block; margin-top: 24px; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .classes { margin-top: 9px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .classes button { border: 2px solid var(--ink); background: #fff; border-radius: 14px; padding: 14px 0; font: 800 18px 'Bricolage Grotesque', sans-serif; color: var(--ink); box-shadow: 0 4px 0 var(--ink); cursor: pointer; }
+  .classes button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+  .note { margin-top: auto; padding-top: 18px; text-align: center; font-size: 12.5px; color: var(--muted); }
+
+  /* countdown */
+  #count { align-items: center; justify-content: center; background: var(--ink); color: #fff; }
+  #count .n { font: 800 140px 'Bricolage Grotesque', sans-serif; line-height: 1; animation: zoom .8s ease both; }
+  @keyframes zoom { from { transform: scale(1.6); opacity: 0; } 40% { opacity: 1; } to { transform: scale(.9); opacity: .9; } }
+
+  /* play */
+  .hud { display: flex; align-items: center; gap: 10px; }
+  .hud .q { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .timer { margin-left: auto; font: 800 26px 'Bricolage Grotesque', sans-serif; font-variant-numeric: tabular-nums; background: var(--ink); color: var(--yellow); padding: 4px 12px; border-radius: 12px; min-width: 92px; text-align: center; }
+  .pips { margin-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .pips i { height: 6px; border-radius: 6px; background: rgba(22,24,43,.12); }
+  .pips i.y { background: var(--green); } .pips i.n { background: var(--red); } .pips i.cur { background: var(--ink); }
+  .card { margin-top: 22px; background: #fff; border-radius: 20px; border: 1.5px solid rgba(22,24,43,.1); box-shadow: 0 14px 30px rgba(22,24,43,.10); padding: 20px 18px 22px; animation: in .3s ease both; }
+  @keyframes in { from { opacity: 0; transform: translateY(14px) rotate(-1deg); } to { opacity: 1; transform: none; } }
+  .card .subj { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: #EEF0FF; color: var(--indigo); padding: 4px 10px; border-radius: 99px; }
+  .card .ask { margin-top: 12px; font-size: 14px; color: var(--muted); font-weight: 600; }
+  .card .step { margin-top: 10px; padding: 12px 14px 14px; border-radius: 12px; background-image: repeating-linear-gradient(180deg, transparent 0 31px, rgba(46,91,186,.16) 31px 32px); font-family: 'Caveat', cursive; font-size: 31px; line-height: 1.05; color: #1E3A8A; }
+  .card.ok { border-color: var(--green); box-shadow: 0 0 0 3px rgba(30,158,97,.2), 0 14px 30px rgba(22,24,43,.10); }
+  .card.bad { border-color: var(--red); box-shadow: 0 0 0 3px rgba(217,58,38,.2), 0 14px 30px rgba(22,24,43,.10); animation: shake .35s ease; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .fb { margin-top: 12px; font-size: 15px; line-height: 1.4; padding: 10px 12px; border-radius: 12px; }
+  .fb.ok { background: #E8F6EE; color: #11603B; } .fb.bad { background: #FFF0EC; color: #9A2A18; }
+  .btns { margin-top: auto; padding-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btns button { border: 0; border-radius: 18px; padding: 22px 0; font: 800 22px 'Bricolage Grotesque', sans-serif; cursor: pointer; }
+  .btns .yes { background: var(--green); color: #fff; box-shadow: 0 5px 0 #126b40; }
+  .btns .no { background: var(--red); color: #fff; box-shadow: 0 5px 0 #8f2416; }
+  .btns button:active { transform: translateY(4px); box-shadow: none; }
+  .btns button:disabled { opacity: .45; }
+
+  /* result */
+  #done .pen { margin-top: 20px; font-family: 'Caveat', cursive; font-size: 26px; color: var(--red); transform: rotate(-2deg); display: inline-block; }
+  .stats { margin-top: 8px; background: #fff; border: 1.5px solid rgba(22,24,43,.1); border-radius: 18px; padding: 18px; box-shadow: 0 12px 28px rgba(22,24,43,.08); }
+  .stats .k { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .stats .title { margin-top: 4px; font: 800 32px 'Bricolage Grotesque', sans-serif; line-height: 1.02; letter-spacing: -0.02em; }
+  .grid { margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .grid div { background: #F6F5F1; border-radius: 12px; padding: 10px; }
+  .grid b { display: block; font: 800 24px 'Bricolage Grotesque', sans-serif; font-variant-numeric: tabular-nums; }
+  .grid span { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .tease { margin-top: 14px; background: var(--ink); color: #fff; border-radius: 18px; padding: 16px 18px; font-size: 15.5px; line-height: 1.45; }
+  .tease h3 { font: 800 21px 'Bricolage Grotesque', sans-serif; line-height: 1.15; margin-bottom: 6px; }
+  .tease h3 span { color: var(--yellow); }
+  .new { display: inline-block; background: var(--yellow); color: var(--ink); font-size: 10.5px; font-weight: 700; letter-spacing: .08em; padding: 2px 7px; border-radius: 99px; vertical-align: 1px; }
+  .cta { display: block; margin-top: 14px; text-align: center; text-decoration: none; background: var(--yellow); color: var(--ink); font: 800 20px 'Bricolage Grotesque', sans-serif; padding: 17px; border-radius: 14px; box-shadow: 0 4px 0 #b8961d; }
+  .two { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ghost { border: 2px solid var(--ink); background: #fff; color: var(--ink); border-radius: 13px; padding: 12px; font: 800 15.5px 'Bricolage Grotesque', sans-serif; box-shadow: 0 3px 0 var(--ink); cursor: pointer; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 99px; font-size: 14px; opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 20; }
+  .toast.on { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <section class="view on" id="intro">
+    <div class="wordmark">Loam</div>
+    <span class="pen">quick, no thinking too hard ↓</span>
+    <h1 class="grot">Speed <span class="mark">Check</span>&nbsp;⚡</h1>
+    <p class="lead">3 solved steps. Is each one right or wrong? Beat the clock.</p>
+    <div class="rules">
+      <div><span>👀</span>Read the handwritten step</div>
+      <div><span>✅</span>Tap Right or Wrong — fast</div>
+      <div><span>📊</span>Get your stats card</div>
+    </div>
+    <label>Pick your class to start</label>
+    <div class="classes" id="classes"></div>
+    <p class="note">Nothing is saved · Loam by Inferentics</p>
+  </section>
+
+  <section class="view" id="count"><div class="n" id="cn">3</div></section>
+
+  <section class="view" id="play">
+    <div class="hud"><div class="wordmark" style="font-size:22px">Loam</div><div class="q" id="qn">Step 1 of 3</div><div class="timer" id="timer">0.0s</div></div>
+    <div class="pips" id="pips"><i></i><i></i><i></i></div>
+    <div id="slot"></div>
+    <div class="btns"><button class="yes" id="yes">✓ Right</button><button class="no" id="no">✗ Wrong</button></div>
+  </section>
+
+  <section class="view" id="done">
+    <div class="wordmark">Loam</div>
+    <span class="pen">your stats card ↓</span>
+    <div class="stats">
+      <div class="k">Speed Check · Class <span id="rc"></span></div>
+      <div class="title" id="rt"></div>
+      <div class="grid">
+        <div><b id="ra"></b><span>Correct</span></div>
+        <div><b id="rtime"></b><span>Total time</span></div>
+        <div><b id="ravg"></b><span>Per step</span></div>
+      </div>
+    </div>
+    <div class="tease">
+      <h3>These are your <span>game</span> stats.<br>Your <span>exam</span> stats are waiting.</h3>
+      Loam reads your real answer sheets, shows where every mark went, and builds worksheets for exactly that. <span class="new">NEW</span>
+    </div>
+    <a class="cta" href="https://dps.inferentics.com/login">See my real stats →</a>
+    <div class="two"><button class="ghost" id="share">Share stats</button><button class="ghost" id="again">Play again</button></div>
+  </section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  const BANK = {
+    junior: [
+      { s: 'Maths', t: '(a + b)² = a² + b²', ok: false, fix: 'It\'s a² + 2ab + b² — the middle term is missing.' },
+      { s: 'Maths', t: '2x + 6 = 14 → 2x = 8 → x = 4', ok: true, fix: 'Every step checks out.' },
+      { s: 'Maths', t: '3² × 3³ = 3⁶', ok: false, fix: 'Add the powers: 3² × 3³ = 3⁵.' },
+      { s: 'Maths', t: '(−3)² = −9', ok: false, fix: '(−3)² = (−3) × (−3) = 9.' },
+      { s: 'Maths', t: 'Area, r = 7 cm: 22/7 × 7 × 7 = 154 cm²', ok: true, fix: 'Formula, substitution and unit — all there.' },
+      { s: 'Science', t: 'Speed = 100 m ÷ 20 s = 5 m/s', ok: true, fix: 'Right value, right unit.' },
+      { s: 'Science', t: 'I = V/R = 5 V ÷ 10 Ω = 2 A', ok: false, fix: '5 ÷ 10 = 0.5, so I = 0.5 A.' },
+      { s: 'Science', t: 'Zn + 2HCl → ZnCl₂ + O₂', ok: false, fix: 'Metal + acid gives hydrogen: ZnCl₂ + H₂.' },
+      { s: 'Science', t: 'Mass of 2 mol CO₂ = 2 × 44 = 88 g', ok: true, fix: 'Correct — 44 g/mol × 2.' }
+    ],
+    senior: [
+      { s: 'Physics', t: 'F = ma = 2 kg × 3 m/s² = 6 N', ok: true, fix: 'Spot on, unit included.' },
+      { s: 'Physics', t: '6 Ω ∥ 3 Ω: 1/R = 1/6 + 1/3 → R = 3 Ω', ok: false, fix: '1/R = 1/2, so R = 2 Ω.' },
+      { s: 'Chemistry', t: 'n = 36 g ÷ 18 g/mol = 2 mol', ok: true, fix: 'Mass ÷ molar mass — correct.' },
+      { s: 'Chemistry', t: 'Oxidation state of Mn in KMnO₄ = −7', ok: false, fix: 'It\'s +7: (+1) + x + 4(−2) = 0.' },
+      { s: 'Maths', t: 'd/dx (sin x²) = cos x²', ok: false, fix: 'Chain rule: 2x cos x².' },
+      { s: 'Maths', t: '| 3 2 ; 4 5 | = 15 − 8 = 7', ok: true, fix: 'Correct determinant.' },
+      { s: 'Biology', t: 'Krebs cycle takes place in the cytoplasm', ok: false, fix: 'It\'s the mitochondrial matrix. Glycolysis is in the cytoplasm.' },
+      { s: 'Accountancy', t: 'Closing capital = 50,000 + 10,000 − 4,000 = ₹56,000', ok: true, fix: 'Profit added, drawings subtracted — correct.' },
+      { s: 'Accountancy', t: 'Depreciation is a cash expense', ok: false, fix: 'Depreciation is a non-cash expense.' },
+      { s: 'Economics', t: 'TR is maximum when MR = 0', ok: true, fix: 'Correct — TR peaks where MR is zero.' }
+    ]
+  };
+  const N = 3;
+  const $ = id => document.getElementById(id);
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  let cls, deck, i, res, seg, acc, tick, busy;
+
+  ['9', '10', '11', '12'].forEach(c => { const b = document.createElement('button'); b.textContent = c; b.onclick = () => start(+c); $('classes').appendChild(b); });
+  function show(id) { document.querySelectorAll('.view').forEach(v => v.classList.remove('on')); $(id).classList.add('on'); }
+  function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); }
+  function shuffle(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+  function pickDeck(list) {
+    // at least one right and one wrong step in every game
+    for (;;) { const d = shuffle(list).slice(0, N); if (d.some(q => q.ok) && d.some(q => !q.ok)) return d; }
+  }
+  const secs = () => (acc + (seg ? performance.now() - seg : 0)) / 1000;
+
+  async function start(c) {
+    cls = c; i = 0; res = []; deck = pickDeck(BANK[c <= 10 ? 'junior' : 'senior']);
+    show('count');
+    for (const n of ['3', '2', '1']) { $('cn').textContent = n; $('cn').style.animation = 'none'; void $('cn').offsetWidth; $('cn').style.animation = ''; await sleep(650); }
+    show('play'); acc = 0; seg = 0;
+    clearInterval(tick); tick = setInterval(() => { $('timer').textContent = secs().toFixed(1) + 's'; }, 100);
+    render();
+  }
+  function render() {
+    const q = deck[i]; busy = false;
+    $('qn').textContent = 'Step ' + (i + 1) + ' of ' + N;
+    [...$('pips').children].forEach((p, k) => p.className = k < i ? (res[k] ? 'y' : 'n') : k === i ? 'cur' : '');
+    $('slot').innerHTML = `<div class="card" id="card"><span class="subj">${q.s}</span><div class="ask">Is this step right?</div><div class="step">${q.t}</div></div>`;
+    $('yes').disabled = $('no').disabled = false;
+    seg = performance.now();
+  }
+  async function answer(said) {
+    if (busy) return; busy = true;
+    acc += performance.now() - seg; seg = 0; $('timer').textContent = secs().toFixed(1) + 's';
+    $('yes').disabled = $('no').disabled = true;
+    const q = deck[i], ok = said === q.ok; res.push(ok);
+    if (navigator.vibrate) navigator.vibrate(ok ? 15 : [20, 40, 20]);
+    const card = $('card'); card.classList.add(ok ? 'ok' : 'bad');
+    card.insertAdjacentHTML('beforeend', `<div class="fb ${ok ? 'ok' : 'bad'}">${ok ? '✅ Nice!' : '❌ Not quite.'} ${q.ok ? 'This step is <b>right</b>.' : 'This step is <b>wrong</b>.'} ${q.fix}</div>`);
+    [...$('pips').children][i].className = ok ? 'y' : 'n';
+    i++;
+    if (i < N) { await sleep(ok ? 1100 : 1900); render(); }
+    else { clearInterval(tick); const total = secs(); await sleep(ok ? 1100 : 1900); finish(total); }
+  }
+  $('yes').onclick = () => answer(true);
+  $('no').onclick = () => answer(false);
+
+  let last = {};
+  function title(score, total) {
+    if (score === N && total < 12) return 'Lightning Checker\u00A0⚡';
+    if (score === N) return 'Sharp Checker\u00A0🎯';
+    if (score === 2) return 'Almost There\u00A0📈';
+    return 'Warming Up\u00A0🔥';
+  }
+  function finish(total) {
+    const play = total;
+    const score = res.filter(Boolean).length;
+    last = { score, play, t: title(score, play) };
+    $('rc').textContent = cls; $('rt').textContent = last.t;
+    $('ra').textContent = score + '/' + N; $('rtime').textContent = play.toFixed(1) + 's'; $('ravg').textContent = (play / N).toFixed(1) + 's';
+    show('done');
+  }
+  $('again').onclick = () => start(cls);
+
+  async function card() {
+    await document.fonts.ready;
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
+    const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 1080, 1350); g.addColorStop(0, '#2E5BBA'); g.addColorStop(.55, '#3B3FA8'); g.addColorStop(1, '#4B2C91');
+    x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
+    x.fillStyle = '#FFD84D'; x.beginPath(); x.arc(990, 150, 220, 0, 7); x.fill();
+    x.fillStyle = '#fff'; x.font = '700 64px "Zilla Slab", Georgia, serif'; x.fillText('Loam', 90, 170);
+    x.font = '700 38px Inter, sans-serif'; x.fillStyle = 'rgba(255,255,255,.85)'; x.fillText('SPEED CHECK · CLASS ' + cls, 90, 370);
+    x.fillStyle = '#fff'; x.font = '800 100px "Bricolage Grotesque", sans-serif';
+    const y = wrap(x, last.t, 90, 495, 900, 108);
+    const box = (bx, val, lab) => { x.fillStyle = 'rgba(255,255,255,.12)'; rr(x, bx, y + 80, 280, 220, 36); x.fill();
+      x.fillStyle = '#FFD84D'; x.font = '800 84px "Bricolage Grotesque", sans-serif'; x.fillText(val, bx + 36, y + 200);
+      x.fillStyle = 'rgba(255,255,255,.85)'; x.font = '600 34px Inter, sans-serif'; x.fillText(lab, bx + 36, y + 260); };
+    box(90, last.score + '/' + N, 'Correct'); box(400, last.play.toFixed(1) + 's', 'Total time'); box(710, (last.play / N).toFixed(1) + 's', 'Per step');
+    x.fillStyle = '#FFD84D'; rr(x, 90, 1130, 900, 120, 60); x.fill();
+    x.fillStyle = '#16182B'; x.font = '800 46px "Bricolage Grotesque", sans-serif'; x.fillText('Think you\'re faster? Play on Loam →', 140, 1206);
+    return new Promise(r => c.toBlob(r, 'image/png'));
+  }
+  function wrap(x, text, px, py, maxW, lh) { let line = ''; for (const w of text.split(' ')) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { x.fillText(line, px, py); line = w; py += lh; } else line = t; } x.fillText(line, px, py); return py; }
+  function rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+
+  $('share').onclick = async () => {
+    const url = location.origin + location.pathname;
+    const text = `Speed Check: ${last.t} — ${last.score}/${N} in ${last.play.toFixed(1)}s. Think you're faster?`;
+    try {
+      const blob = await card(), file = new File([blob], 'speed-check.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: text + ' ' + url }); return; }
+      if (navigator.share) { await navigator.share({ text, url }); return; }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'speed-check.png'; a.click();
+      toast('Stats saved — post it to your story!');
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+      window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank');
+    }
+  };
+</script>
+</body>
+</html>

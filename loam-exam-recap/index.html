@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exam Recap 2026 · Loam</title>
+<meta name="description" content="Your Exam Recap 2026 is ready. 3 taps, 45 seconds.">
+<meta property="og:title" content="Exam Recap 2026 🎁">
+<meta property="og:description" content="Your year in exams, recapped. 3 taps, 45 seconds.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#16182B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Caveat:wght@700&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#16182B; --paper:#FBF8F2; --yellow:#FFD84D; --coral:#FF6B57; --blue:#2E5BBA; --indigo:#3B3FA8; --purple:#4B2C91; --muted:#5A5E78; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: var(--ink); color: var(--ink); overflow: hidden; display: flex; justify-content: center; }
+  .app { position: relative; width: 100%; max-width: 460px; height: 100dvh; overflow: hidden; }
+  .view { position: absolute; inset: 0; display: none; flex-direction: column; }
+  .view.on { display: flex; }
+  .grot { font-family: 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -0.02em; }
+  .wordmark { font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: 26px; line-height: 1; }
+
+  /* ---------- gift ---------- */
+  #gift { background: radial-gradient(120% 80% at 50% 30%, #4B2C91 0%, #2E2A7A 45%, #16182B 100%); color: #fff; align-items: center; justify-content: center; text-align: center; padding: 28px; cursor: pointer; }
+  #gift .wordmark { position: absolute; top: 22px; left: 22px; color: #fff; }
+  .box { font-size: 120px; line-height: 1; animation: bob 2.2s ease-in-out infinite; filter: drop-shadow(0 18px 30px rgba(0,0,0,.35)); }
+  @keyframes bob { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+  #gift h1 { margin-top: 26px; font-size: 40px; line-height: 1; font-weight: 800; }
+  #gift h1 span { color: var(--yellow); }
+  #gift p { margin-top: 14px; font-size: 16px; color: #CFD1F3; }
+  .tap { margin-top: 34px; display: inline-block; background: var(--yellow); color: var(--ink); font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 19px; padding: 15px 28px; border-radius: 99px; box-shadow: 0 5px 0 #b8961d; animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(1.05); } }
+  #gift.opening .box { animation: open .7s ease forwards; }
+  @keyframes open { 40% { transform: scale(1.25) rotate(-12deg); } 100% { transform: scale(3) rotate(20deg); opacity: 0; } }
+  .confetti { position: absolute; width: 10px; height: 14px; border-radius: 2px; top: 45%; left: 50%; opacity: 0; }
+  #gift.opening .confetti { animation: burst .9s ease-out forwards; }
+  @keyframes burst { 0% { opacity: 1; transform: translate(0,0) rotate(0); } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(540deg); } }
+
+  /* ---------- setup ---------- */
+  #setup { background: var(--paper); background-image: radial-gradient(circle, rgba(22,24,43,0.10) 1.3px, transparent 1.6px); background-size: 22px 22px; padding: 22px 20px 24px; overflow-y: auto; }
+  #setup .wordmark { background: linear-gradient(90deg, var(--blue), var(--indigo) 55%, var(--purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #setup h2 { margin-top: 18px; font-size: 34px; line-height: 1; font-weight: 800; }
+  #setup .lead { margin-top: 8px; color: var(--muted); font-size: 15.5px; }
+  .q { margin-top: 22px; transition: opacity .25s; }
+  .q.off { opacity: .35; pointer-events: none; }
+  .q label { display: block; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 9px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 2px solid rgba(22,24,43,.12); background: #fff; border-radius: 99px; padding: 10px 15px; font: 600 15.5px 'Inter', sans-serif; color: var(--ink); cursor: pointer; transition: transform .1s; }
+  .chip:active { transform: scale(.95); }
+  .chip.sel { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chip:disabled { opacity: .3; }
+  .go { margin-top: 26px; width: 100%; border: 0; border-radius: 16px; padding: 18px; font: 800 20px 'Bricolage Grotesque', sans-serif; color: #fff; background: linear-gradient(135deg, var(--blue), var(--indigo) 50%, var(--purple)); box-shadow: 0 5px 0 #2a1f63; cursor: pointer; }
+  .go:disabled { opacity: .35; box-shadow: none; }
+  .note { margin-top: 12px; text-align: center; font-size: 12.5px; color: var(--muted); }
+
+  /* ---------- stories ---------- */
+  #stories { background: #000; }
+  .bars { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; gap: 4px; z-index: 5; }
+  .bars i { flex: 1; height: 3.5px; border-radius: 3px; background: rgba(255,255,255,.3); overflow: hidden; }
+  .bars i b { display: block; height: 100%; width: 0; background: #fff; }
+  .shead { position: absolute; top: 26px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: center; z-index: 5; font-size: 13px; font-weight: 600; }
+  .shead .wordmark { font-size: 20px; }
+  .slide { position: absolute; inset: 0; padding: 92px 26px 40px; display: none; flex-direction: column; justify-content: center; overflow: hidden; }
+  .slide.on { display: flex; }
+  .slide .k { font-size: 14px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+  .slide h3 { margin-top: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 46px; line-height: .98; letter-spacing: -0.03em; }
+  .slide .big { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 84px; line-height: .9; letter-spacing: -0.04em; }
+  .slide .emo { font-size: 92px; line-height: 1; margin-bottom: 18px; }
+  .slide p { margin-top: 16px; font-size: 19px; line-height: 1.4; font-weight: 500; }
+  .slide .pen { font-family: 'Caveat', cursive; font-size: 30px; margin-top: 18px; transform: rotate(-2deg); display: inline-block; }
+  .slide.on .rise { animation: rise .6s cubic-bezier(.2,.8,.2,1) both; }
+  .slide.on .rise.d1 { animation-delay: .15s; } .slide.on .rise.d2 { animation-delay: .35s; } .slide.on .rise.d3 { animation-delay: .6s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+  .blob { position: absolute; border-radius: 50%; opacity: .9; z-index: 0; }
+  .slide > *:not(.blob) { position: relative; z-index: 1; }
+  .s-blue { background: var(--blue); color: #fff; }
+  .s-yellow { background: var(--yellow); color: var(--ink); }
+  .s-coral { background: var(--coral); color: #fff; }
+  .s-purple { background: var(--purple); color: #fff; }
+  .s-ink { background: var(--ink); color: #fff; }
+  .s-indigo { background: var(--indigo); color: #fff; }
+  .tapzones { position: absolute; inset: 0; display: flex; z-index: 4; }
+  .tapzones div { flex: 1; }
+  .tapzones div:last-child { flex: 2; }
+  .hint { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; font-size: 12.5px; color: rgba(255,255,255,.7); z-index: 3; }
+
+  /* ---------- final ---------- */
+  #final { background: var(--paper); background-image: radial-gradient(circle, rgba(22,24,43,0.10) 1.3px, transparent 1.6px); background-size: 22px 22px; padding: 22px 20px 26px; overflow-y: auto; }
+  #final .wordmark { background: linear-gradient(90deg, var(--blue), var(--indigo) 55%, var(--purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #final .pen { margin-top: 26px; font-family: 'Caveat', cursive; font-size: 27px; color: #D93A26; transform: rotate(-2deg); display: inline-block; }
+  #final h2 { margin-top: 4px; font-size: 38px; line-height: 1; font-weight: 800; }
+  #final h2 .mark { background: linear-gradient(180deg, transparent 58%, var(--yellow) 58%, var(--yellow) 92%, transparent 92%); padding: 0 3px; }
+  .help { margin-top: 20px; background: var(--ink); color: #fff; border-radius: 20px; padding: 20px; }
+  .help .row { display: flex; gap: 12px; align-items: flex-start; padding: 9px 0; font-size: 16px; line-height: 1.4; }
+  .help .row .e { font-size: 22px; line-height: 1.1; }
+  .help .row + .row { border-top: 1px solid rgba(255,255,255,.1); }
+  .new { display: inline-block; background: var(--yellow); color: var(--ink); font-size: 11px; font-weight: 700; letter-spacing: .08em; padding: 2px 8px; border-radius: 99px; vertical-align: 2px; margin-left: 4px; }
+  .cta { display: block; margin-top: 18px; text-align: center; text-decoration: none; background: var(--yellow); color: var(--ink); font: 800 21px 'Bricolage Grotesque', sans-serif; padding: 18px; border-radius: 16px; box-shadow: 0 5px 0 #b8961d; }
+  .cta:active { transform: translateY(4px); box-shadow: 0 1px 0 #b8961d; }
+  .two { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ghost { border: 2px solid var(--ink); background: #fff; color: var(--ink); border-radius: 14px; padding: 13px; font: 800 16.5px 'Bricolage Grotesque', sans-serif; box-shadow: 0 4px 0 var(--ink); cursor: pointer; }
+  .ghost:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+  .foot { margin-top: 22px; text-align: center; font-size: 12.5px; color: var(--muted); }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 99px; font-size: 14px; opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 20; }
+  .toast.on { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- GIFT -->
+  <section class="view on" id="gift">
+    <div class="wordmark">Loam</div>
+    <div class="box">🎁</div>
+    <h1 class="grot">Your <span>Exam Recap 2026</span> is ready</h1>
+    <p>3 taps · 45 seconds · all about you</p>
+    <div class="tap">Tap to unwrap</div>
+  </section>
+
+  <!-- SETUP -->
+  <section class="view" id="setup">
+    <div class="wordmark">Loam</div>
+    <h2 class="grot">Quick, tell us about your year.</h2>
+    <p class="lead">3 taps. Nothing is saved — it stays on your phone.</p>
+
+    <div class="q" id="qClass">
+      <label>Your class</label>
+      <div class="chips" id="classChips"></div>
+    </div>
+    <div class="q off" id="qTop">
+      <label>Subject you're proudest of</label>
+      <div class="chips" id="topChips"></div>
+    </div>
+    <div class="q off" id="qBoss">
+      <label>Subject that tested you most</label>
+      <div class="chips" id="bossChips"></div>
+    </div>
+
+    <button class="go" id="unwrap" disabled>Unwrap my recap →</button>
+    <p class="note">Loam by Inferentics</p>
+  </section>
+
+  <!-- STORIES -->
+  <section class="view" id="stories">
+    <div class="bars" id="bars"></div>
+    <div class="shead"><span class="wordmark" id="sWord">Loam</span><span id="sTag">Exam Recap 2026</span></div>
+    <div id="slides"></div>
+    <div class="tapzones"><div id="prev"></div><div id="next"></div></div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="view" id="final">
+    <div class="wordmark">Loam</div>
+    <span class="pen">that was the fun version ↓</span>
+    <h2 class="grot">Your <span class="mark">real recap</span> is hiding in your answer sheets.</h2>
+    <div class="help">
+      <div class="row"><span class="e">📄</span><span>Loam reads your actual handwritten answer sheets.</span></div>
+      <div class="row"><span class="e">🎯</span><span>Shows exactly where every mark went — and where you're strongest.</span></div>
+      <div class="row"><span class="e">📝</span><span>Builds worksheets from <i>your</i> answers <span class="new">NEW</span></span></div>
+    </div>
+    <a class="cta" href="https://dps.inferentics.com/login">See my real recap →</a>
+    <div class="two">
+      <button class="ghost" id="share">Share my recap</button>
+      <button class="ghost" id="replay">Watch again</button>
+    </div>
+    <p class="foot">Loam by Inferentics · www.inferentics.com</p>
+  </section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  const SUBJECTS = {
+    junior: ['Maths', 'Science'],
+    senior: ['Physics', 'Chemistry', 'Maths', 'Biology', 'Accountancy', 'Economics']
+  };
+  const EMOJI = { Maths: '📐', Science: '🔬', Physics: '⚛️', Chemistry: '🧪', Biology: '🧬', Accountancy: '📊', Economics: '📈' };
+    const PAGES = 232176;                        // real Loam data: handwritten pages read in 2026
+  const DURATION = 4800;
+  // tricky CBSE topic per class + subject (the one that tested you)
+  const TOPIC = {
+    9:  { Maths: ['Polynomials', 'factor theorem'], Science: ['Atoms & Molecules', 'mole concept'] },
+    10: { Maths: ['Trigonometry', 'identities'], Science: ['Electricity', 'series & parallel circuits'] },
+    11: { Physics: ['Laws of Motion', 'free-body diagrams'], Chemistry: ['Some Basic Concepts', 'mole concept & stoichiometry'], Maths: ['Trigonometric Functions', 'compound angles'], Biology: ['Cell Cycle', 'mitosis vs meiosis'], Accountancy: ['Bank Reconciliation', 'BRS adjustments'], Economics: ['Statistics', 'measures of central tendency'] },
+    12: { Physics: ['Electromagnetic Induction', "Faraday's & Lenz's laws"], Chemistry: ['Electrochemistry', 'Nernst equation'], Maths: ['Integrals', 'integration by parts'], Biology: ['Molecular Basis of Inheritance', 'DNA replication'], Accountancy: ['Partnership', 'admission of a partner'], Economics: ['National Income', 'value-added method'] }
+  };
+
+  const $ = id => document.getElementById(id);
+  const state = { cls: null, top: null, boss: null };
+  let idx = 0, timer = null, start = 0, slidesData = [];
+
+  function show(id) { document.querySelectorAll('.view').forEach(v => v.classList.remove('on')); $(id).classList.add('on'); }
+  function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); }
+
+  /* ----- gift ----- */
+  (function confetti() {
+    const g = $('gift'), cols = ['#FFD84D', '#FF6B57', '#7C86FF', '#fff', '#2E5BBA'];
+    for (let i = 0; i < 26; i++) {
+      const c = document.createElement('i'); c.className = 'confetti';
+      const a = Math.random() * Math.PI * 2, r = 120 + Math.random() * 220;
+      c.style.setProperty('--x', Math.cos(a) * r + 'px'); c.style.setProperty('--y', Math.sin(a) * r + 'px');
+      c.style.background = cols[i % cols.length]; c.style.animationDelay = (Math.random() * .15) + 's';
+      g.appendChild(c);
+    }
+  })();
+  $('gift').onclick = () => {
+    if ($('gift').classList.contains('opening')) return;
+    $('gift').classList.add('opening');
+    if (navigator.vibrate) navigator.vibrate([15, 40, 15]);
+    setTimeout(() => show('setup'), 850);
+  };
+
+  /* ----- setup ----- */
+  function chips(el, list, key, onPick, disabled) {
+    el.innerHTML = '';
+    list.forEach(v => {
+      const b = document.createElement('button'); b.className = 'chip'; b.type = 'button';
+      b.textContent = (EMOJI[v] ? EMOJI[v] + ' ' : '') + v;
+      if (state[key] === v) b.classList.add('sel');
+      if (disabled && disabled === v) b.disabled = true;
+      b.onclick = () => { state[key] = v; onPick(); };
+      el.appendChild(b);
+    });
+  }
+  function subjList() { return state.cls <= 10 ? SUBJECTS.junior : SUBJECTS.senior; }
+  function renderSetup() {
+    chips($('classChips'), [9, 10, 11, 12], 'cls', () => {
+      const list = subjList();
+      if (!list.includes(state.top)) state.top = null;
+      if (!list.includes(state.boss)) state.boss = null;
+      renderSetup();
+    });
+    [...$('classChips').children].forEach(b => b.textContent = 'Class ' + b.textContent);
+    $('qTop').classList.toggle('off', !state.cls);
+    if (state.cls) chips($('topChips'), subjList(), 'top', () => { if (state.boss === state.top) state.boss = null; renderSetup(); });
+    $('qBoss').classList.toggle('off', !state.top);
+    if (state.top) chips($('bossChips'), subjList(), 'boss', renderSetup, state.top);
+    $('unwrap').disabled = !(state.cls && state.top && state.boss);
+  }
+  $('unwrap').onclick = () => { buildSlides(); show('stories'); go(0); };
+
+  /* ----- stories ----- */
+  function blobs(c1, c2) {
+    return `<span class="blob" style="width:340px;height:340px;right:-140px;top:-90px;background:${c1}"></span>` +
+           `<span class="blob" style="width:220px;height:220px;left:-90px;bottom:-70px;background:${c2}"></span>`;
+  }
+  function buildSlides() {
+    const s = state, t = TOPIC[s.cls][s.boss];
+    slidesData = [
+      { cls: 's-blue', html: blobs('#3B3FA8', '#4B2C91') +
+        `<div class="k rise">Exam Recap 2026</div><h3 class="rise d1">2026 was a big year, Class ${s.cls}.</h3><p class="rise d2">Exams survived. Pens emptied. Late nights clocked.</p><span class="pen rise d3">respect 🫡</span>` },
+      { cls: 's-yellow', html: blobs('#FFE680', '#FFC83D') +
+        `<div class="emo rise">${EMOJI[s.top]}</div><div class="k rise d1">Your top subject</div><h3 class="rise d1">${s.top} 🏆</h3><p class="rise d2">You said it, we believe it. This is your power zone.</p>` },
+      { cls: 's-coral', html: blobs('#FF8A78', '#E5503D') +
+        `<div class="emo rise">${EMOJI[s.boss]}</div><div class="k rise d1">The one that tested you</div><h3 class="rise d1">${s.boss}</h3><p class="rise d2">Every topper has one. This is your comeback subject for 2027.</p>` },
+      { cls: 's-purple', html: blobs('#5E3BB0', '#3A2276') +
+        `<div class="k rise">Topic to conquer · ${s.boss}</div><h3 class="rise d1" style="font-size:38px">${t[0]}</h3><div class="pen rise d2" style="color:#FFD84D;font-size:34px">${t[1]}</div><p class="rise d3">One of the trickiest topics in Class ${s.cls} ${s.boss} — lots of students lose marks here. If that's you too, don't worry. It's totally fixable. 💪</p>` },
+      { cls: 's-ink', html: blobs('#2A2D52', '#23264A') +
+        `<div class="k rise">This year, Loam read</div><div class="big rise d1" style="color:#FFD84D"><span data-count="${PAGES}" data-in="1">0</span></div><h3 class="rise d2" style="font-size:36px">handwritten pages 📄</h3><p class="rise d3">Every one of them had a story about where marks went.</p>` },
+      { cls: 's-indigo', html: blobs('#2E5BBA', '#4B2C91') +
+        `<div class="k rise">Your 2027 power move</div><h3 class="rise d1">15 focused minutes a day.</h3><p class="rise d2">On whatever tested you most. Small. Daily. Unstoppable. That's how comebacks happen.</p><span class="pen rise d3" style="color:#FFD84D">you've got this ✨</span>` }
+    ];
+    $('slides').innerHTML = slidesData.map(d => `<div class="slide ${d.cls}">${d.html}</div>`).join('');
+    $('bars').innerHTML = slidesData.map(() => '<i><b></b></i>').join('');
+  }
+  function countUp(el) {
+    const target = +el.dataset.count, indian = el.dataset.in, t0 = performance.now(), dur = 1300;
+    (function step(t) {
+      const p = Math.min(1, (t - t0) / dur), v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      el.textContent = indian ? v.toLocaleString('en-IN') : v;
+      if (p < 1 && el.isConnected) requestAnimationFrame(step);
+    })(t0);
+  }
+  function go(i) {
+    if (i < 0) i = 0;
+    if (i >= slidesData.length) { stop(); show('final'); return; }
+    idx = i;
+    const els = [...$('slides').children];
+    els.forEach((e, k) => e.classList.toggle('on', k === i));
+    const dark = els[i].classList.contains('s-yellow');
+    $('sWord').style.color = $('sTag').style.color = dark ? '#16182B' : '#fff';
+    [...$('bars').children].forEach((b, k) => { b.firstChild.style.width = k < i ? '100%' : '0'; b.style.background = dark ? 'rgba(22,24,43,.2)' : ''; b.firstChild.style.background = dark ? '#16182B' : ''; });
+    els[i].querySelectorAll('[data-count]').forEach(countUp);
+    stop(); start = performance.now(); tick();
+  }
+  function tick() {
+    const p = Math.min(1, (performance.now() - start) / DURATION);
+    const bar = $('bars').children[idx]; if (bar) bar.firstChild.style.width = (p * 100) + '%';
+    if (p >= 1) { go(idx + 1); return; }
+    timer = requestAnimationFrame(tick);
+  }
+  function stop() { if (timer) cancelAnimationFrame(timer); timer = null; }
+  $('next').onclick = () => go(idx + 1);
+  $('prev').onclick = () => go(idx - 1);
+
+  /* ----- final ----- */
+  $('replay').onclick = () => { show('stories'); go(0); };
+
+  async function makeCard() {
+    await document.fonts.ready;
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
+    const x = c.getContext('2d'), s = state;
+    const g = x.createLinearGradient(0, 0, 1080, 1920);
+    g.addColorStop(0, '#2E5BBA'); g.addColorStop(.55, '#3B3FA8'); g.addColorStop(1, '#4B2C91');
+    x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+    x.fillStyle = '#FF6B57'; x.beginPath(); x.arc(980, 180, 260, 0, 7); x.fill();
+    x.fillStyle = '#FFD84D'; x.beginPath(); x.arc(80, 1800, 200, 0, 7); x.fill();
+    x.fillStyle = '#fff'; x.font = '700 64px "Zilla Slab", Georgia, serif'; x.fillText('Loam', 90, 170);
+    x.font = '700 40px Inter, sans-serif'; x.fillStyle = 'rgba(255,255,255,.85)'; x.fillText('MY EXAM RECAP 2026', 90, 360);
+    x.fillStyle = '#fff'; x.font = '800 120px "Bricolage Grotesque", sans-serif'; x.fillText('Class ' + s.cls, 90, 500);
+    const block = (y, label, emoji, value, bg, fg) => {
+      x.fillStyle = bg; rr(x, 90, y, 900, 290, 44); x.fill();
+      x.fillStyle = fg; x.font = '700 34px Inter, sans-serif'; x.fillText(label, 150, y + 80);
+      x.font = '110px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif'; x.fillText(emoji, 150, y + 225);
+      x.font = '800 96px "Bricolage Grotesque", sans-serif'; x.fillText(value, 300, y + 215);
+    };
+    block(600, 'TOP SUBJECT', EMOJI[s.top], s.top, '#FFD84D', '#16182B');
+    block(940, 'MY 2027 COMEBACK SUBJECT', EMOJI[s.boss], s.boss, '#16182B', '#fff');
+    x.fillStyle = '#fff'; x.font = '600 46px Inter, sans-serif';
+    wrap(x, '2027 power move: 15 focused minutes a day. Small. Daily. Unstoppable.', 90, 1360, 900, 62);
+    x.fillStyle = '#FFD84D'; rr(x, 90, 1580, 900, 130, 65); x.fill();
+    x.fillStyle = '#16182B'; x.font = '800 50px "Bricolage Grotesque", sans-serif'; x.fillText('Get your Exam Recap →', 150, 1662);
+    return new Promise(r => c.toBlob(r, 'image/png'));
+  }
+  function wrap(x, text, px, py, maxW, lh) { let line = ''; for (const w of text.split(' ')) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { x.fillText(line, px, py); line = w; py += lh; } else line = t; } x.fillText(line, px, py); return py; }
+  function rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+
+  $('share').onclick = async () => {
+    const url = location.origin + location.pathname;
+    const text = `My Exam Recap 2026 🎁 Top subject: ${state.top} ${EMOJI[state.top]} Get yours:`;
+    try {
+      const blob = await makeCard();
+      const file = new File([blob], 'my-exam-recap-2026.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: text + ' ' + url }); return; }
+      if (navigator.share) { await navigator.share({ text, url }); return; }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-exam-recap-2026.png'; a.click();
+      toast('Recap saved — post it to your story!');
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+      window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank');
+    }
+  };
+
+  renderSetup();
+</script>
+</body>
+</html>

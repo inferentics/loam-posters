@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Win it back · Loam</title>
+<meta name="description" content="You lost marks. Pick the right practice to win them back. A 30-second game by Loam.">
+<meta property="og:title" content="Win it back 🔁">
+<meta property="og:description" content="3 lost marks. Pick the practice that fixes each one. By Loam.">
+<meta name="theme-color" content="#16182B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Caveat:wght@600;700&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#16182B; --paper:#FBF8F2; --yellow:#FFD84D; --red:#D93A26; --blue:#2E5BBA; --indigo:#3B3FA8; --purple:#4B2C91; --muted:#5A5E78; --green:#1E9E61; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: var(--ink); color: var(--ink); display: flex; justify-content: center; overflow: hidden; }
+  .app { position: relative; width: 100%; max-width: 460px; height: 100dvh; overflow: hidden; }
+  .view { position: absolute; inset: 0; display: none; flex-direction: column; overflow-y: auto; }
+  .view.on { display: flex; }
+  .paper { background: var(--paper); background-image: radial-gradient(circle, rgba(22,24,43,0.09) 1.3px, transparent 1.6px); background-size: 22px 22px; padding: 22px 20px 24px; }
+  .grot { font-family: 'Bricolage Grotesque', sans-serif; letter-spacing: -0.02em; }
+  .wordmark { font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: 26px; line-height: 1; background: linear-gradient(90deg, var(--blue), var(--indigo) 55%, var(--purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .toprow { display: flex; justify-content: space-between; align-items: center; }
+  .pill { font-size: 12.5px; font-weight: 600; border: 1.5px solid var(--ink); border-radius: 99px; padding: 5px 11px; background: #fff; }
+  .pen { font-family: 'Caveat', cursive; color: var(--red); transform: rotate(-2deg); display: inline-block; }
+  .mark { background: linear-gradient(180deg, transparent 58%, var(--yellow) 58%, var(--yellow) 92%, transparent 92%); padding: 0 3px; }
+  .new { display: inline-block; background: var(--yellow); color: var(--ink); font-size: 10.5px; font-weight: 700; letter-spacing: .08em; padding: 2px 7px; border-radius: 99px; vertical-align: 1px; }
+
+  #intro .pen { margin-top: 26px; font-size: 28px; }
+  #intro h1 { margin-top: 4px; font-size: 50px; line-height: .96; font-weight: 800; }
+  #intro .lead { margin-top: 12px; font-size: 16.5px; line-height: 1.45; color: var(--muted); }
+  .how { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+  .how div { display: flex; gap: 10px; align-items: center; font-size: 15px; font-weight: 500; }
+  .how b { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+  .q { margin-top: 22px; }
+  .q label { display: block; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 9px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 2px solid rgba(22,24,43,.12); background: #fff; border-radius: 99px; padding: 10px 15px; font: 600 15.5px 'Inter', sans-serif; color: var(--ink); cursor: pointer; }
+  .chip.sel { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .go { margin-top: 24px; width: 100%; border: 0; border-radius: 16px; padding: 18px; font: 800 20px 'Bricolage Grotesque', sans-serif; color: #fff; background: linear-gradient(135deg, var(--blue), var(--indigo) 50%, var(--purple)); box-shadow: 0 5px 0 #2a1f63; cursor: pointer; }
+  .go:disabled { opacity: .35; box-shadow: none; }
+  .go:active { transform: translateY(3px); box-shadow: 0 2px 0 #2a1f63; }
+  .note { margin-top: 12px; text-align: center; font-size: 12.5px; color: var(--muted); }
+
+  /* play */
+  .meter { position: sticky; top: -22px; z-index: 5; margin: -22px -20px 0; padding: 16px 20px 12px; background: var(--ink); color: #fff; }
+  .meter .r { display: flex; justify-content: space-between; align-items: baseline; }
+  .meter .l { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
+  .meter .v { font: 800 26px 'Bricolage Grotesque', sans-serif; }
+  .meter .v small { font-size: 16px; opacity: .6; }
+  .track { margin-top: 8px; height: 10px; border-radius: 99px; background: rgba(255,255,255,.15); overflow: hidden; }
+  .track i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #4ADE80, var(--yellow)); border-radius: 99px; transition: width .6s cubic-bezier(.3,1.4,.5,1); }
+  .rnd { margin-top: 16px; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  /* Loam's real "What went wrong" / "Next practise" boxes */
+  .lbox { margin-top: 8px; border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; font-family: 'Inter', sans-serif; animation: pop .3s ease both; }
+  .lbox .bh { display: flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 500; line-height: 22px; }
+  .lbox .bh svg { width: 16px; height: 16px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .lbox p { font-size: 15px; font-weight: 500; line-height: 22px; color: #020617; }
+  .lbad { background: #fff0f0; border: 1px solid #ffe0e1; } .lbad .bh { color: #e76e4f; }
+  .lgood { background: #ecfdf2; border: 1px solid #d3fde5; } .lgood .bh { color: #008a2e; }
+  .qline { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .qline b { font-size: 15px; font-weight: 600; }
+  .lost { font-size: 12.5px; font-weight: 600; border-radius: 6px; padding: 2px 8px; background: #fff0f0; color: #e60000; white-space: nowrap; }
+  .ask { margin-top: 16px; font: 800 21px 'Bricolage Grotesque', sans-serif; line-height: 1.15; }
+  .opts { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .opt { text-align: left; border: 2px solid #e2e8f0; background: #fff; border-radius: 12px; padding: 12px 14px; font: inherit; color: #020617; cursor: pointer; display: flex; flex-direction: column; gap: 6px; transition: border-color .15s, background .15s; animation: pop .3s ease both; }
+  .opt .t { font-size: 15.5px; font-weight: 600; line-height: 1.35; }
+  .opt .cl { display: flex; flex-wrap: wrap; gap: 6px; }
+  .opt .cl span { font-size: 12px; font-weight: 600; border-radius: 6px; padding: 1px 8px; background: #f1f5f9; color: #64748b; }
+  .opt.right { border-color: #16a34a; background: #f0fdf4; }
+  .opt.wrong { border-color: #dc2626; background: #fef2f2; }
+  .opt.dim { opacity: .45; }
+  .opt:disabled { cursor: default; }
+  .fbk { margin-top: 12px; font-size: 15px; font-weight: 600; line-height: 1.4; min-height: 0; }
+  .next { margin-top: 14px; }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* done */
+  #done .pen { margin-top: 18px; font-size: 26px; }
+  #done h2 { margin-top: 2px; font-size: 38px; line-height: 1; font-weight: 800; }
+  #done .sub { margin-top: 8px; color: var(--muted); font-size: 15.5px; line-height: 1.45; }
+  .scorebig { margin-top: 16px; background: var(--ink); color: #fff; border-radius: 18px; padding: 16px 18px; display: flex; align-items: center; gap: 14px; }
+  .scorebig .n { font: 800 46px 'Bricolage Grotesque', sans-serif; line-height: 1; color: var(--yellow); }
+  .scorebig .n small { font-size: 22px; color: #fff; opacity: .6; }
+  .scorebig p { font-size: 14.5px; line-height: 1.4; opacity: .9; }
+  .tease { margin-top: 14px; background: #fff; border: 2px solid var(--ink); border-radius: 18px; padding: 16px 18px; font-size: 15.5px; line-height: 1.45; }
+  .tease h3 { font: 800 21px 'Bricolage Grotesque', sans-serif; line-height: 1.15; margin-bottom: 6px; }
+  .cta { display: block; margin-top: 16px; text-align: center; text-decoration: none; background: var(--yellow); color: var(--ink); font: 800 20px 'Bricolage Grotesque', sans-serif; padding: 17px; border-radius: 14px; box-shadow: 0 4px 0 #b8961d; }
+  .row2 { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ghost { border: 2px solid var(--ink); background: #fff; border-radius: 14px; padding: 14px; font: 700 16px 'Inter', sans-serif; color: var(--ink); cursor: pointer; }
+  .toast { position: absolute; left: 50%; bottom: 28px; transform: translate(-50%, 20px); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 99px; font-size: 14px; font-weight: 600; opacity: 0; transition: .25s; pointer-events: none; white-space: nowrap; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <section class="view paper on" id="intro">
+    <div class="toprow"><div class="wordmark">Loam</div><div class="pill">Class 12</div></div>
+    <div class="pen">lost marks? ↓</div>
+    <h1 class="grot">Win it <span class="mark">back.</span></h1>
+    <p class="lead">Every lost mark has a reason. Pick the practice question that fixes it, and win the marks back.</p>
+    <div class="how">
+      <div><b>1</b>See what went wrong</div>
+      <div><b>2</b>Pick the practice that fixes it</div>
+      <div><b>3</b>Win back all 6 marks</div>
+    </div>
+    <div class="q"><label>Pick a subject</label><div class="chips" id="subj"></div></div>
+    <button class="go" id="start" disabled>Start →</button>
+    <p class="note">30 seconds · Nothing is saved · Loam by Inferentics</p>
+  </section>
+
+  <section class="view paper" id="play">
+    <div class="meter">
+      <div class="r"><span class="l">Marks won back</span><span class="v" id="won">0<small>/6</small></span></div>
+      <div class="track"><i id="bar"></i></div>
+    </div>
+    <div class="rnd" id="rnd">Round 1 of 3</div>
+    <div class="lbox lbad">
+      <div class="qline"><b id="qq"></b><span class="lost">Lost 2 marks</span></div>
+      <div class="bh"><svg viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>What went wrong</div>
+      <p id="wrong"></p>
+    </div>
+    <div class="ask grot">Which practice question wins these marks back?</div>
+    <div class="opts" id="opts"></div>
+    <div id="after"></div>
+  </section>
+
+  <section class="view paper" id="done">
+    <div class="toprow"><div class="wordmark">Loam</div><div class="pill">Class 12</div></div>
+    <div class="pen" id="dpen">your result ↓</div>
+    <h2 class="grot" id="title"></h2>
+    <div class="scorebig"><div class="n" id="dscore"></div><p id="dline"></p></div>
+    <div class="tease">
+      <h3>Now do it for <span class="mark">your</span> marks. <span class="new">NEW</span></h3>
+      Loam reads your real answer sheets, finds what went wrong, and builds <b>worksheets from your own mistakes</b>. Solve online or on paper, and get marked step by step.
+    </div>
+    <a class="cta" href="https://dps.inferentics.com/login">Get my worksheets →</a>
+    <div class="row2"><button class="ghost" id="share">Share result</button><button class="ghost" id="again">Play again</button></div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const ROUNDS = 3;
+  // Loam's real student "Next practise" copy (app/lib/remediation-advice.ts)
+  const PRACTISE = {
+    conceptual: 'Go back to the main idea of this chapter and make sure you understand it before you do more questions.',
+    procedural: 'Practise the questions of this chapter step by step, and write down every step.',
+    slip: 'Your method is right. Slow down and check your work for small mistakes.',
+    representational: 'Practise drawing the diagrams and graphs of this chapter, write symbols clearly, and label everything.',
+    factual: 'Learn the key facts, words and formulas of this chapter until you can remember them correctly.'
+  };
+  const ICON_OK = '<svg viewBox="0 0 24 24"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg>';
+  // each: question, what went wrong, the right practice (first option), two practices for other ideas, mistake type
+  const BANK = {
+    Maths: [
+      { q: 'Q7 · Differentiate sin(x²)', w: 'Wrote the answer as cos(x²). The inside function x² also has to be differentiated (chain rule): 2x·cos(x²).', a: ['Differentiate cos(3x² + 1)', 'Continuity and differentiability', 'Medium'], o: [['Find the inverse of a 2×2 matrix', 'Matrices', 'Easy'], ['Find the area under y = x² from 0 to 2', 'Application of integrals', 'Medium']], r: 'procedural' },
+      { q: 'Q12 · Evaluate ∫ x·eˣ dx', w: 'Stopped at x·eˣ. Integration by parts has a second term: x·eˣ − ∫ eˣ dx = eˣ(x − 1) + C.', a: ['Evaluate ∫ x·cos x dx by parts', 'Integrals', 'Medium'], o: [['Find |A| for a 3×3 matrix', 'Determinants', 'Easy'], ['Find the angle between two vectors', 'Vector algebra', 'Easy']], r: 'procedural' },
+      { q: 'Q9 · Find k so f is continuous at x = 2', w: 'Used only the left-hand limit. For continuity, the left limit, right limit and f(2) must all be equal.', a: ['Find k: f(x) = kx² (x ≤ 2), 3 (x > 2) is continuous at 2', 'Continuity and differentiability', 'Medium'], o: [['Differentiate eˣ·log x', 'Continuity and differentiability', 'Easy'], ['Solve a 2-variable LPP graphically', 'Linear programming', 'Medium']], r: 'conceptual' },
+      { q: 'Q15 · Find P(A | B)', w: 'Divided by P(A) instead of P(B). P(A | B) = P(A ∩ B) ÷ P(B), because B is the event we know happened.', a: ['Find P(A | B) if P(A ∩ B) = 0.2 and P(B) = 0.5', 'Probability', 'Easy'], o: [['Find the projection of a on b', 'Vector algebra', 'Medium'], ['Find the order of a differential equation', 'Differential equations', 'Easy']], r: 'conceptual' }
+    ],
+    Physics: [
+      { q: 'Q6 · Net capacitance of 2 µF and 3 µF in series', w: 'Added them like resistors to get 5 µF. In series, capacitors add as reciprocals: 1/C = 1/2 + 1/3, so C = 1.2 µF.', a: ['Find the net capacitance of 4 µF and 4 µF in series', 'Electrostatic potential and capacitance', 'Easy'], o: [['Find the focal length of a convex lens', 'Ray optics', 'Easy'], ['Find the de Broglie wavelength of an electron', 'Dual nature of radiation', 'Medium']], r: 'conceptual' },
+      { q: 'Q11 · Image distance for a convex lens', w: 'Took the object distance as +20 cm. With the sign convention, an object on the left is u = −20 cm.', a: ['Use 1/v − 1/u = 1/f with u = −15 cm, f = +10 cm', 'Ray optics', 'Medium'], o: [['Find the current in a 10 Ω resistor at 5 V', 'Current electricity', 'Easy'], ['Find the force on a charge in a magnetic field', 'Moving charges and magnetism', 'Medium']], r: 'slip' },
+      { q: 'Q14 · Maximum kinetic energy of photoelectrons', w: 'Wrote KE = hν. The work function has to come out first: KE(max) = hν − φ.', a: ['Find KE(max) if hν = 5 eV and φ = 2 eV', 'Dual nature of radiation', 'Easy'], o: [['Find the resistance of two resistors in parallel', 'Current electricity', 'Easy'], ['Find the magnification of a concave mirror', 'Ray optics', 'Medium']], r: 'factual' },
+      { q: 'Q8 · Draw the ray diagram for a compound microscope', w: 'Rays were drawn without arrows and the image was not labelled, so the diagram marks were lost.', a: ['Draw and label the ray diagram for an astronomical telescope', 'Ray optics', 'Medium'], o: [['Find the electric field of a point charge', 'Electric charges and fields', 'Easy'], ['State Kirchhoff’s junction rule', 'Current electricity', 'Easy']], r: 'representational' }
+    ],
+    Chemistry: [
+      { q: 'Q5 · Molarity of 4 g NaOH in 250 mL', w: 'Used 250 as litres. Change mL to L first: 0.1 mol ÷ 0.25 L = 0.4 M.', a: ['Find the molarity of 5.85 g NaCl in 500 mL of solution', 'Solutions', 'Easy'], o: [['Name CH₃CH(OH)CH₃ by IUPAC rules', 'Alcohols, phenols and ethers', 'Easy'], ['Write the electronic configuration of Cr', 'd- and f-block elements', 'Medium']], r: 'slip' },
+      { q: 'Q10 · Nernst equation for Zn²⁺/Zn', w: 'Used n = 1. Zinc gives two electrons, so n = 2 in the 0.059/n term.', a: ['Write the Nernst equation for Cu²⁺/Cu at 298 K', 'Electrochemistry', 'Medium'], o: [['Find the rate constant from a half-life', 'Chemical kinetics', 'Medium'], ['Write the structure of glucose', 'Biomolecules', 'Easy']], r: 'procedural' },
+      { q: 'Q13 · Half-life of a first-order reaction', w: 'Said t½ depends on the starting concentration. For first order, t½ = 0.693/k, so it does not.', a: ['Show that t½ of a first-order reaction is constant', 'Chemical kinetics', 'Medium'], o: [['Find the molality of a urea solution', 'Solutions', 'Easy'], ['Give the IUPAC name of [Co(NH₃)₆]Cl₃', 'Coordination compounds', 'Medium']], r: 'conceptual' },
+      { q: 'Q9 · IUPAC name of CH₃CH(OH)CH₂CH₃', w: 'Numbered from the wrong end and got butan-3-ol. The –OH must get the lowest number: butan-2-ol.', a: ['Name CH₃CH₂CH(OH)CH₂CH₂CH₃ by IUPAC rules', 'Alcohols, phenols and ethers', 'Easy'], o: [['Find E°cell for a Daniell cell', 'Electrochemistry', 'Medium'], ['Find the order of a reaction from its rate law', 'Chemical kinetics', 'Easy']], r: 'factual' }
+    ],
+    Biology: [
+      { q: 'Q8 · Phenotype ratio of RrYy × RrYy', w: 'Wrote 3 : 1. That is a monohybrid ratio. A dihybrid cross gives 9 : 3 : 3 : 1.', a: ['Cross TtRr × TtRr and find the phenotype ratio', 'Principles of inheritance', 'Medium'], o: [['Name the parts of a human sperm', 'Human reproduction', 'Easy'], ['Explain how a vaccine works', 'Human health and disease', 'Easy']], r: 'conceptual' },
+      { q: 'Q6 · Ploidy of the endosperm', w: 'Called it diploid. The endosperm forms when a male gamete fuses with two polar nuclei, so it is triploid (3n).', a: ['Write the ploidy of the zygote, endosperm and embryo sac', 'Sexual reproduction in flowering plants', 'Easy'], o: [['Explain the lac operon', 'Molecular basis of inheritance', 'Hard'], ['Define biodiversity hotspots', 'Biodiversity and conservation', 'Easy']], r: 'factual' },
+      { q: 'Q12 · Transcription vs translation', w: 'Swapped them. Transcription is DNA → mRNA. Translation is mRNA → protein.', a: ['Match each step to where it happens: DNA → mRNA, mRNA → protein', 'Molecular basis of inheritance', 'Easy'], o: [['Explain natural selection with one example', 'Evolution', 'Medium'], ['Name two microbes used in industry', 'Microbes in human welfare', 'Easy']], r: 'conceptual' },
+      { q: 'Q10 · Draw a sectional view of an anther', w: 'The diagram was correct but had no labels, so the presentation marks were lost.', a: ['Draw and label a T.S. of a mature anther', 'Sexual reproduction in flowering plants', 'Medium'], o: [['Explain how restriction enzymes cut DNA', 'Biotechnology principles', 'Medium'], ['Name the stages of meiosis I', 'Cell cycle (review)', 'Easy']], r: 'representational' }
+    ]
+  };
+
+  let subject = null, deck = [], i = 0, won = 0, picks = [];
+  const shuffle = a => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+  const show = id => { document.querySelectorAll('.view').forEach(v => v.classList.remove('on')); $(id).classList.add('on'); $(id).scrollTop = 0; };
+  const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2400); };
+
+  Object.keys(BANK).forEach(s => {
+    const b = document.createElement('button'); b.className = 'chip'; b.textContent = s;
+    b.onclick = () => { subject = s; document.querySelectorAll('#subj .chip').forEach(c => c.classList.toggle('sel', c === b)); $('start').disabled = false; };
+    $('subj').appendChild(b);
+  });
+
+  function start() { deck = shuffle(BANK[subject]).slice(0, ROUNDS); i = 0; won = 0; picks = []; meter(); show('play'); round(); }
+  function meter() { $('won').innerHTML = won + '<small>/6</small>'; $('bar').style.width = (won / 6 * 100) + '%'; }
+  function round() {
+    const d = deck[i];
+    $('rnd').textContent = `Round ${i + 1} of ${ROUNDS}`;
+    $('qq').textContent = d.q; $('wrong').textContent = d.w; $('after').innerHTML = '';
+    const opts = shuffle([{ v: d.a, ok: true }, ...d.o.map(v => ({ v, ok: false }))]);
+    $('opts').innerHTML = '';
+    opts.forEach((o, k) => {
+      const b = document.createElement('button'); b.className = 'opt'; b.style.animationDelay = (k * 70) + 'ms';
+      b.innerHTML = `<span class="t">${o.v[0]}</span><span class="cl"><span>${o.v[1]}</span><span>${o.v[2]}</span></span>`;
+      b.onclick = () => pick(b, o.ok, d);
+      b._ok = o.ok; $('opts').appendChild(b);
+    });
+    $('play').scrollTop = 0;
+  }
+  function pick(btn, ok, d) {
+    const all = [...document.querySelectorAll('#opts .opt')];
+    all.forEach(b => { b.disabled = true; if (b._ok) b.classList.add('right'); else if (b !== btn) b.classList.add('dim'); });
+    if (!ok) btn.classList.add('wrong');
+    picks.push(ok);
+    if (ok) { won += 2; meter(); if (navigator.vibrate) navigator.vibrate(15); }
+    const last = i === ROUNDS - 1;
+    $('after').innerHTML = `
+      <p class="fbk">${ok ? '✅ +2 marks back. That question practises exactly the idea you slipped on.' : '👀 Not this one. It practises a different idea, so these 2 marks stay lost.'}</p>
+      <div class="lbox lgood"><div class="bh">${ICON_OK}Next practise</div><p>${PRACTISE[d.r]}</p></div>
+      <button class="go next" id="nx">${last ? 'See my comeback →' : 'Next mistake →'}</button>`;
+    $('nx').onclick = () => { if (last) finish(); else { i++; round(); } };
+    setTimeout(() => $('after').scrollIntoView({ behavior: 'smooth', block: 'end' }), 120);
+  }
+  function titleFor(n) { return n === 3 ? 'Full comeback 🏆' : n === 2 ? 'Almost back 💪' : 'Comeback loading ⏳'; }
+  function finish() {
+    const n = picks.filter(Boolean).length;
+    $('title').textContent = titleFor(n);
+    $('dscore').innerHTML = won + '<small>/6</small>';
+    $('dline').textContent = n === 3 ? 'You matched every mistake to the right practice. That is how marks come back.'
+      : n === 2 ? 'Two out of three. One more targeted question and you are fully back.'
+      : 'Random practice doesn’t win marks back. Practice that matches your mistake does.';
+    show('done');
+  }
+  async function shareCard() {
+    const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#2E5BBA'); g.addColorStop(.5, '#3B3FA8'); g.addColorStop(1, '#4B2C91');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#fff'; x.font = '700 64px "Zilla Slab", Georgia, serif'; x.fillText('Loam', 90, 170);
+    x.font = '700 60px Caveat, cursive'; x.fillStyle = '#FFD84D'; x.fillText('win it back ↓', 90, 330);
+    x.fillStyle = '#fff'; x.font = '800 92px "Bricolage Grotesque", sans-serif'; x.fillText($('title').textContent.replace(/ /g, ' '), 90, 460);
+    x.font = '800 300px "Bricolage Grotesque", sans-serif'; x.fillStyle = '#FFD84D'; x.fillText(String(won), 90, 820); const ww = x.measureText(String(won)).width;
+    x.font = '800 110px "Bricolage Grotesque", sans-serif'; x.fillStyle = 'rgba(255,255,255,.6)'; x.fillText('/6', 90 + ww + 16, 820);
+    x.fillStyle = '#fff'; x.font = '600 46px Inter, sans-serif'; x.fillText('marks won back · Class 12 ' + subject, 90, 910);
+    x.fillStyle = '#FFD84D'; x.beginPath(); x.roundRect(90, 1110, 900, 130, 28); x.fill();
+    x.fillStyle = '#16182B'; x.font = '800 46px "Bricolage Grotesque", sans-serif'; x.fillText('Can you win yours back? Play on Loam →', 130, 1192);
+    const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+    const file = new File([blob], 'win-it-back.png', { type: 'image/png' });
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: 'I won back ' + won + '/6 marks 🔁 ' + location.origin + location.pathname }); return; }
+    } catch (e) { if (e.name === 'AbortError') return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'win-it-back.png'; a.click(); toast('Result card saved');
+  }
+  $('start').onclick = start;
+  $('again').onclick = () => show('intro');
+  $('share').onclick = shareCard;
+})();
+</script>
+</body>
+</html>

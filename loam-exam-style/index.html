@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What kind of exam-taker are you? · Loam</title>
+<meta name="description" content="4 taps. 30 seconds. Find your exam type — then fix it with personalised worksheets from Loam.">
+<meta property="og:title" content="What kind of exam-taker are you?">
+<meta property="og:description" content="4 taps. 30 seconds. Zero studying. Find your type.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FBF8F2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Caveat:wght@700&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #16182B; --muted: #5A5E78; --paper: #FBF8F2; --red: #D93A26; --yellow: #FFD84D;
+    --g1: #2E5BBA; --g2: #3B3FA8; --g3: #4B2C91;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif; color: var(--ink);
+    background: var(--paper);
+    background-image: radial-gradient(circle, rgba(22,24,43,0.10) 1.3px, transparent 1.6px);
+    background-size: 22px 22px;
+    min-height: 100dvh; display: flex; justify-content: center;
+  }
+  .app { width: 100%; max-width: 460px; padding: 20px 20px 28px; display: flex; flex-direction: column; min-height: 100dvh; }
+  header { display: flex; justify-content: space-between; align-items: center; }
+  .wordmark {
+    font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: 32px; line-height: 1;
+    background: linear-gradient(90deg, var(--g1), var(--g2) 55%, var(--g3));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .pill { font-size: 12px; font-weight: 600; border: 1.5px solid var(--ink); border-radius: 99px; padding: 5px 11px; background: #fff; }
+
+  .screen { display: none; flex: 1; flex-direction: column; animation: in .35s ease both; }
+  .screen.on { display: flex; }
+  @keyframes in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  h1, h2, .big { font-family: 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -0.02em; }
+  .pen { font-family: 'Caveat', cursive; color: var(--red); font-size: 26px; transform: rotate(-2deg); display: inline-block; }
+  .mark { background: linear-gradient(180deg, transparent 58%, var(--yellow) 58%, var(--yellow) 92%, transparent 92%); padding: 0 3px; }
+
+  /* start */
+  #start { justify-content: center; gap: 18px; }
+  #start h1 { font-size: 46px; line-height: 0.98; font-weight: 800; }
+  #start p { font-size: 17px; color: var(--muted); line-height: 1.45; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { background: #fff; border: 1px solid rgba(22,24,43,.1); border-radius: 99px; padding: 7px 12px; font-size: 14px; font-weight: 600; }
+
+  .btn {
+    display: block; width: 100%; border: 0; cursor: pointer; text-align: center; text-decoration: none;
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 21px;
+    padding: 18px 20px; border-radius: 16px; color: #fff;
+    background: linear-gradient(135deg, var(--g1), var(--g2) 50%, var(--g3));
+    box-shadow: 0 5px 0 #2a1f63; transition: transform .08s, box-shadow .08s;
+  }
+  .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #2a1f63; }
+  .btn.alt { background: #fff; color: var(--ink); border: 2px solid var(--ink); box-shadow: 0 5px 0 var(--ink); }
+  .btn.alt:active { box-shadow: 0 1px 0 var(--ink); }
+  .btn.small { font-size: 17px; padding: 14px; }
+
+  /* question */
+  .progress { margin-top: 22px; display: flex; gap: 6px; }
+  .progress i { flex: 1; height: 6px; border-radius: 9px; background: rgba(22,24,43,.12); transition: background .3s; }
+  .progress i.done { background: var(--ink); }
+  .qnum { margin-top: 22px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  #qtext { margin-top: 6px; font-size: 32px; line-height: 1.05; font-weight: 800; }
+  .opts { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .opt {
+    background: #fff; border: 2px solid rgba(22,24,43,.1); border-radius: 18px; padding: 16px 12px 15px;
+    cursor: pointer; text-align: left; font: inherit; color: inherit; min-height: 128px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: transform .12s, border-color .12s, background .12s;
+  }
+  .opt:active { transform: scale(.96); }
+  .opt.picked { border-color: var(--ink); background: var(--yellow); transform: scale(.97); }
+  .opt .e { font-size: 38px; line-height: 1; }
+  .opt .t { margin-top: 10px; font-size: 15.5px; font-weight: 600; line-height: 1.25; }
+
+  /* result */
+  #result { gap: 16px; padding-top: 18px; }
+  .rcard {
+    border-radius: 24px; padding: 24px 22px 22px; color: #fff;
+    background: linear-gradient(150deg, var(--g1), var(--g2) 50%, var(--g3));
+    box-shadow: 0 16px 34px rgba(46,45,140,.28);
+  }
+  .rcard .you { font-size: 14px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #CFD1F3; }
+  .rcard .remoji { font-size: 64px; margin: 10px 0 4px; line-height: 1; }
+  .rcard h2 { font-size: 36px; line-height: 1; font-weight: 800; }
+  .rcard .desc { margin-top: 10px; font-size: 16.5px; line-height: 1.45; color: #E4E5FA; }
+  .fix { background: #fff; border-radius: 18px; padding: 16px 18px; border: 1px solid rgba(22,24,43,.1); }
+  .fix b { display: block; font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
+  .fix p { font-size: 16px; line-height: 1.45; }
+  .fix.next { border: 2px solid var(--ink); }
+  .fix.next b { color: var(--g2); }
+  .rcard .slabel { margin-top: 14px; font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--yellow); }
+  .rcard .slabel + .desc { margin-top: 4px; }
+  .cta { background: var(--ink); color: #fff; border-radius: 18px; padding: 18px; }
+  .cta h3 { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 22px; line-height: 1.1; }
+  .cta h3 .free { background: var(--yellow); color: var(--ink); font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .08em; padding: 3px 8px; border-radius: 99px; vertical-align: 4px; margin-left: 4px; }
+  .cta p { margin: 6px 0 14px; font-size: 15px; color: #C9CBE0; line-height: 1.4; }
+  .cta .btn { background: var(--yellow); color: var(--ink); box-shadow: 0 5px 0 #b8961d; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 99px; font-size: 14px; opacity: 0; transition: opacity .25s; pointer-events: none; }
+  .toast.on { opacity: 1; }
+  footer { margin-top: auto; padding-top: 22px; text-align: center; font-size: 12.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="wordmark">Loam</div>
+    <div class="pill">CBSE · Class 9–12</div>
+  </header>
+
+  <!-- START -->
+  <section class="screen on" id="start">
+    <span class="pen">30-second game ↓</span>
+    <h1>What kind of <span class="mark">exam-taker</span> are you?</h1>
+    <p>No maths. No right answers. Just tap what sounds like you.</p>
+    <div class="chips"><span class="chip">👆 4 taps</span><span class="chip">⏱️ 30 sec</span><span class="chip">🧠 zero studying</span></div>
+    <button class="btn" id="go" style="margin-top:8px">Let's go →</button>
+  </section>
+
+  <!-- QUESTION -->
+  <section class="screen" id="quiz">
+    <div class="progress" id="prog"><i></i><i></i><i></i><i></i></div>
+    <div class="qnum" id="qnum">Question 1 of 4</div>
+    <h2 id="qtext"></h2>
+    <div class="opts" id="opts"></div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen" id="result">
+    <div class="rcard">
+      <div class="you">Your exam style</div>
+      <div class="remoji" id="remoji"></div>
+      <h2 id="rname"></h2>
+      <div class="slabel">Your strength</div>
+      <p class="desc" id="rdesc"></p>
+    </div>
+    <div class="fix"><b>What's holding marks back</b><p id="rgrow"></p></div>
+    <div class="fix next"><b>Your next step</b><p id="rfix"></p></div>
+    <div class="cta">
+      <h3>Loam builds worksheets for exactly this <span class="free">NEW</span></h3>
+      <p>Loam reads your real answer sheet and builds worksheets from <i>your</i> mistakes.</p>
+      <a class="btn" href="https://dps.inferentics.com/login" id="ctaBtn">Get my worksheets →</a>
+    </div>
+    <div class="row">
+      <button class="btn alt small" id="share">Share my style</button>
+      <button class="btn alt small" id="again">Play again</button>
+    </div>
+  </section>
+
+  <footer>Loam by Inferentics</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  const TYPES = {
+    S: { emoji: '🎯', name: 'The Precision Builder',
+         desc: 'You understand the concepts well. That\'s the hardest part, and you\'ve got it.',
+         grow: 'Small slips in signs, units or copying numbers cost you marks you\'ve already earned.',
+         fix: 'Keep the last 5 minutes for a quick re-check of signs, units and copied values.' },
+    R: { emoji: '⏱️', name: 'The Pace Strategist',
+         desc: 'You give thoughtful, detailed answers and you don\'t rush your thinking.',
+         grow: 'Time runs out before the paper does, so questions you could answer stay blank.',
+         fix: 'Give each question a time budget. If one takes too long, move on and come back to it.' },
+    C: { emoji: '🔍', name: 'The Deep Learner',
+         desc: 'You remember methods and steps well, and you put real effort in.',
+         grow: 'When a question is framed differently, the "why" behind the steps matters most.',
+         fix: 'After each chapter, try explaining it in your own words, as if you\'re teaching a friend.' },
+    L: { emoji: '📅', name: 'The Steady Planner',
+         desc: 'You have real ability, and you can perform under pressure.',
+         grow: 'Leaving revision to the end makes it hard to cover everything properly.',
+         fix: '15 focused minutes a day adds up to much more than one long session the night before.' }
+  };
+
+  const QUESTIONS = [
+    { q: 'Exam starts. First thing you do?', o: [
+      ['📖', 'Read the whole paper', 'S'], ['✍️', 'Jump straight into Q1', 'R'],
+      ['🎯', 'Hunt for the easy ones', 'C'], ['😬', 'Feel a bit nervous', 'L'] ] },
+    { q: 'Last 10 minutes. You are…', o: [
+      ['⏰', 'Still on Q18', 'R'], ['👀', 'Re-checking answers', 'C'],
+      ['😎', 'Done. Chilling.', 'S'], ['🤞', 'Taking my best guess', 'L'] ] },
+    { q: 'Your marks usually vanish because…', w: 2, o: [
+      ['✏️', 'Knew it, wrote it wrong', 'S'], ['🧩', 'Didn\'t get the concept', 'C'],
+      ['🏃', 'Ran out of time', 'R'], ['📚', 'Studied the wrong stuff', 'L'] ] },
+    { q: 'Night before the exam?', o: [
+      ['🧘', 'Calm, quick revision', 'S'], ['☕', 'All-nighter mode', 'R'],
+      ['📝', 'Mugging up formulas', 'C'], ['📱', '"After this one reel…"', 'L'] ] }
+  ];
+
+  const $ = id => document.getElementById(id);
+  let step = 0, score = {}, keyPick = null, locked = false, result = null;
+
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+    $(id).classList.add('on');
+    window.scrollTo(0, 0);
+  }
+
+  function renderQ() {
+    const Q = QUESTIONS[step];
+    $('qnum').textContent = `Question ${step + 1} of ${QUESTIONS.length}`;
+    $('qtext').textContent = Q.q;
+    [...$('prog').children].forEach((b, i) => b.classList.toggle('done', i < step));
+    $('opts').innerHTML = '';
+    Q.o.forEach(([e, t, k]) => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.innerHTML = `<span class="e">${e}</span><span class="t">${t}</span>`;
+      b.onclick = () => pick(b, k, Q.w || 1);
+      $('opts').appendChild(b);
+    });
+    locked = false;
+  }
+
+  function pick(btn, k, w) {
+    if (locked) return; locked = true;
+    btn.classList.add('picked');
+    score[k] = (score[k] || 0) + w;
+    if (w > 1) keyPick = k;
+    if (navigator.vibrate) navigator.vibrate(12);
+    setTimeout(() => {
+      step++;
+      if (step < QUESTIONS.length) renderQ(); else finish();
+    }, 320);
+  }
+
+  function finish() {
+    const best = Math.max(...Object.values(score));
+    const tied = Object.keys(score).filter(k => score[k] === best);
+    const k = tied.includes(keyPick) ? keyPick : tied[0];
+    result = TYPES[k];
+    $('remoji').textContent = result.emoji;
+    $('rname').textContent = result.name;
+    $('rdesc').textContent = result.desc;
+    $('rgrow').textContent = result.grow;
+    $('rfix').textContent = result.fix;
+    show('result');
+  }
+
+  function start() { step = 0; score = {}; keyPick = null; result = null; renderQ(); show('quiz'); }
+
+  function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); }
+
+  // ---------- share card (1080 x 1350 PNG) ----------
+  async function makeCard() {
+    await document.fonts.ready;
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
+    const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 1080, 1350);
+    g.addColorStop(0, '#2E5BBA'); g.addColorStop(.5, '#3B3FA8'); g.addColorStop(1, '#4B2C91');
+    x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
+    x.fillStyle = 'rgba(255,255,255,0.07)';
+    for (let i = 0; i < 1080; i += 44) for (let j = 0; j < 1350; j += 44) { x.beginPath(); x.arc(i + 22, j + 22, 3, 0, 7); x.fill(); }
+    x.fillStyle = '#fff';
+    x.font = '700 64px "Zilla Slab", Georgia, serif'; x.fillText('Loam', 90, 150);
+    x.fillStyle = '#CFD1F3'; x.font = '600 38px Inter, sans-serif'; x.fillText('MY EXAM STYLE IS…', 90, 330);
+    x.font = '200px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif'; x.fillText(result.emoji, 80, 560);
+    x.fillStyle = '#fff'; x.font = '800 104px "Bricolage Grotesque", sans-serif';
+    const nameEnd = wrap(x, result.name, 90, 720, 900, 106);
+    x.fillStyle = '#E4E5FA'; x.font = '500 42px Inter, sans-serif';
+    x.fillStyle = '#FFD84D'; x.font = '700 34px Inter, sans-serif'; x.fillText('MY STRENGTH', 90, nameEnd + 110);
+    x.fillStyle = '#E4E5FA'; x.font = '500 42px Inter, sans-serif';
+    wrap(x, result.desc, 90, nameEnd + 170, 880, 58);
+    x.fillStyle = '#FFD84D'; roundRect(x, 90, 1150, 900, 110, 30); x.fill();
+    x.fillStyle = '#16182B'; x.font = '800 44px "Bricolage Grotesque", sans-serif';
+    x.fillText('What\'s yours? Play in 30 sec →', 130, 1220);
+    return new Promise(r => c.toBlob(r, 'image/png'));
+  }
+  function wrap(x, text, px, py, maxW, lh) {
+    const words = text.split(' '); let line = '';
+    for (const w of words) {
+      const t = line ? line + ' ' + w : w;
+      if (x.measureText(t).width > maxW && line) { x.fillText(line, px, py); line = w; py += lh; } else line = t;
+    }
+    x.fillText(line, px, py);
+    return py;
+  }
+  function roundRect(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+
+  async function share() {
+    const url = location.origin + location.pathname;
+    const text = `My exam style: ${result.name} ${result.emoji} What's yours? 30-sec game:`;
+    try {
+      const blob = await makeCard();
+      const file = new File([blob], 'my-exam-style.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], text: text + ' ' + url });
+        return;
+      }
+      if (navigator.share) { await navigator.share({ text, url }); return; }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-exam-style.png'; a.click();
+      toast('Card saved — share it anywhere!');
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+      window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank');
+    }
+  }
+
+  $('go').onclick = start;
+  $('again').onclick = start;
+  $('share').onclick = share;
+</script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Time to lock in · Loam</title>
+<meta name="description" content="Silence the noise, open what matters. Then grab your lock-in wallpaper. By Loam.">
+<meta property="og:title" content="Time to lock in 🔒">
+<meta property="og:description" content="3 notifications. Silence or open? Win a lock-in wallpaper for your phone.">
+<meta name="theme-color" content="#16182B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Caveat:wght@600;700&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#16182B; --paper:#FBF8F2; --yellow:#FFD84D; --red:#D93A26; --blue:#2E5BBA; --indigo:#3B3FA8; --purple:#4B2C91; --muted:#5A5E78; --green:#1E9E61; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: var(--ink); color: var(--ink); display: flex; justify-content: center; overflow: hidden; }
+  .app { position: relative; width: 100%; max-width: 460px; height: 100dvh; overflow: hidden; }
+  .view { position: absolute; inset: 0; display: none; flex-direction: column; overflow-y: auto; }
+  .view.on { display: flex; }
+  .grot { font-family: 'Bricolage Grotesque', sans-serif; letter-spacing: -0.02em; }
+  .wordmark { font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; font-size: 26px; line-height: 1; background: linear-gradient(90deg, var(--blue), var(--indigo) 55%, var(--purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .paper { background: var(--paper); background-image: radial-gradient(circle, rgba(22,24,43,0.09) 1.3px, transparent 1.6px); background-size: 22px 22px; padding: 22px 20px 24px; }
+
+  /* intro */
+  #intro .pen { margin-top: 26px; font-family: 'Caveat', cursive; font-size: 28px; color: var(--red); transform: rotate(-2deg); display: inline-block; }
+  #intro h1 { margin-top: 4px; font-size: 48px; line-height: .96; font-weight: 800; }
+  #intro h1 .mark { background: linear-gradient(180deg, transparent 58%, var(--yellow) 58%, var(--yellow) 92%, transparent 92%); padding: 0 3px; }
+  #intro .lead { margin-top: 12px; font-size: 16.5px; line-height: 1.45; color: var(--muted); }
+  .q { margin-top: 20px; transition: opacity .25s; }
+  .q.off { opacity: .35; pointer-events: none; }
+  .q label { display: block; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 9px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 2px solid rgba(22,24,43,.12); background: #fff; border-radius: 99px; padding: 10px 15px; font: 600 15.5px 'Inter', sans-serif; color: var(--ink); cursor: pointer; }
+  .chip.sel { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .go { margin-top: 24px; width: 100%; border: 0; border-radius: 16px; padding: 18px; font: 800 20px 'Bricolage Grotesque', sans-serif; color: #fff; background: linear-gradient(135deg, var(--blue), var(--indigo) 50%, var(--purple)); box-shadow: 0 5px 0 #2a1f63; cursor: pointer; }
+  .go:disabled { opacity: .35; box-shadow: none; }
+  .note { margin-top: 12px; text-align: center; font-size: 12.5px; color: var(--muted); }
+
+  /* lock screen */
+  #lock { background: radial-gradient(120% 70% at 30% 10%, #4B2C91 0%, #2E2A7A 40%, #16182B 85%); color: #fff; padding: 18px 16px 22px; }
+  .lockhead { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; opacity: .85; }
+  .lockmode { margin: 14px auto 0; display: inline-flex; align-self: center; gap: 6px; align-items: center; background: rgba(255,216,77,.15); color: var(--yellow); border: 1px solid rgba(255,216,77,.4); border-radius: 99px; padding: 5px 12px; font-size: 13px; font-weight: 700; }
+  .date { margin-top: 18px; text-align: center; font-size: 17px; font-weight: 600; opacity: .9; }
+  .clock { text-align: center; font: 700 88px 'Bricolage Grotesque', sans-serif; line-height: 1; letter-spacing: -0.03em; }
+  .pips { margin: 16px auto 0; display: flex; gap: 6px; }
+  .pips i { width: 32px; height: 5px; border-radius: 5px; background: rgba(255,255,255,.2); }
+  .pips i.y { background: #4ADE80; } .pips i.n { background: #F87171; } .pips i.cur { background: #fff; }
+  .stack { margin-top: 22px; display: flex; flex-direction: column; gap: 8px; min-height: 150px; }
+  .notif { background: rgba(255,255,255,.14); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.16); border-radius: 20px; padding: 12px 14px; display: flex; gap: 11px; align-items: flex-start; animation: drop .4s cubic-bezier(.2,.9,.3,1.2) both; }
+  @keyframes drop { from { opacity: 0; transform: translateY(-24px) scale(.96); } to { opacity: 1; transform: none; } }
+  .notif .ic { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex: 0 0 auto; }
+  .notif .app-n { font-size: 12.5px; font-weight: 600; opacity: .75; display: flex; justify-content: space-between; }
+  .notif .msg { margin-top: 2px; font-size: 15.5px; font-weight: 600; line-height: 1.3; }
+  .notif.gone { animation: gone .35s ease forwards; }
+  @keyframes gone { to { opacity: 0; transform: translateX(110%); height: 0; padding: 0; margin: 0; } }
+  .notif.opened { animation: opened .4s ease forwards; }
+  @keyframes opened { to { opacity: 0; transform: scale(1.08); } }
+  .fb { margin-top: 10px; text-align: center; font-size: 15px; font-weight: 600; min-height: 42px; line-height: 1.35; padding: 0 8px; }
+  .acts { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .acts button { border: 0; border-radius: 18px; padding: 20px 0; font: 800 20px 'Bricolage Grotesque', sans-serif; cursor: pointer; }
+  .acts .sil { background: rgba(255,255,255,.14); color: #fff; border: 1.5px solid rgba(255,255,255,.3); }
+  .acts .opn { background: var(--yellow); color: var(--ink); box-shadow: 0 5px 0 #b8961d; }
+  .acts button:active { transform: translateY(3px); }
+  .acts button:disabled { opacity: .4; }
+  .hint { margin-top: 10px; text-align: center; font-size: 12.5px; opacity: .7; }
+
+  /* result */
+  #done .pen { margin-top: 16px; font-family: 'Caveat', cursive; font-size: 26px; color: var(--red); transform: rotate(-2deg); display: inline-block; }
+  #done h2 { margin-top: 2px; font-size: 34px; line-height: 1; font-weight: 800; }
+  #done .sub { margin-top: 6px; color: var(--muted); font-size: 15px; }
+  .wall { flex-shrink: 0; margin: 16px auto 0; width: 62%; border-radius: 26px; border: 6px solid var(--ink); box-shadow: 0 18px 36px rgba(22,24,43,.25); overflow: hidden; background: #2E2A7A; aspect-ratio: 1170 / 2532; }
+  .wall img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .save { margin-top: 18px; width: 100%; border: 0; border-radius: 16px; padding: 17px; font: 800 19px 'Bricolage Grotesque', sans-serif; color: #fff; background: linear-gradient(135deg, var(--blue), var(--indigo) 50%, var(--purple)); box-shadow: 0 5px 0 #2a1f63; cursor: pointer; }
+  .tease { margin-top: 16px; background: var(--ink); color: #fff; border-radius: 18px; padding: 16px 18px; font-size: 15.5px; line-height: 1.45; }
+  .tease h3 { font: 800 21px 'Bricolage Grotesque', sans-serif; line-height: 1.15; margin-bottom: 6px; }
+  .tease h3 span { color: var(--yellow); }
+  .new { display: inline-block; background: var(--yellow); color: var(--ink); font-size: 10.5px; font-weight: 700; letter-spacing: .08em; padding: 2px 7px; border-radius: 99px; vertical-align: 1px; }
+  .cta { display: block; margin-top: 14px; text-align: center; text-decoration: none; background: var(--yellow); color: var(--ink); font: 800 20px 'Bricolage Grotesque', sans-serif; padding: 17px; border-radius: 14px; box-shadow: 0 4px 0 #b8961d; }
+  .ghost { margin-top: 10px; width: 100%; border: 2px solid var(--ink); background: #fff; color: var(--ink); border-radius: 13px; padding: 12px; font: 800 15.5px 'Bricolage Grotesque', sans-serif; box-shadow: 0 3px 0 var(--ink); cursor: pointer; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 99px; font-size: 14px; opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 20; }
+  .toast.on { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <section class="view on paper" id="intro">
+    <div class="wordmark">Loam</div>
+    <span class="pen">exams are coming. it's giving… ↓</span>
+    <h1 class="grot">Time to <span class="mark">lock&nbsp;in</span>&nbsp;🔒</h1>
+    <p class="lead">3 notifications will hit your lock screen. <b>Silence</b> the noise, <b>open</b> what matters. Win a lock-in wallpaper.</p>
+    <div class="q" id="qClass"><label>Your class</label><div class="chips" id="classChips"></div></div>
+    <div class="q off" id="qSubj"><label>Subject you're locking in on</label><div class="chips" id="subjChips"></div></div>
+    <button class="go" id="start" disabled>Lock in →</button>
+    <p class="note">Nothing is saved · Loam by Inferentics</p>
+  </section>
+
+  <section class="view" id="lock">
+    <div class="lockhead"><span id="carrier">Lock-in mode</span><span>🔋 87%</span></div>
+    <div class="lockmode">🔒 Lock-in mode on</div>
+    <div class="date" id="date"></div>
+    <div class="clock" id="clock"></div>
+    <div class="pips" id="pips" style="align-self:center"><i></i><i></i><i></i></div>
+    <div class="stack" id="stack"></div>
+    <div class="fb" id="fb"></div>
+    <div class="acts"><button class="sil" id="sil">🔕 Silence</button><button class="opn" id="opn">👀 Open</button></div>
+    <p class="hint">Distraction or worth it? You decide.</p>
+  </section>
+
+  <section class="view paper" id="done">
+    <div class="wordmark">Loam</div>
+    <span class="pen" id="score"></span>
+    <h2 class="grot" id="rt"></h2>
+    <p class="sub" id="rs"></p>
+    <div class="wall"><img id="wallimg" alt="Your lock-in wallpaper"></div>
+    <button class="save" id="save">Save my wallpaper ⬇</button>
+    <div class="tease">
+      <h3>This plan is for <span>everyone</span>.<br>Want one built from <span>your</span> answer sheets?</h3>
+      Loam reads your real answer sheets, finds exactly where marks slipped, and builds worksheets for that. <span class="new">NEW</span>
+    </div>
+    <a class="cta" href="https://dps.inferentics.com/login">Get my personal plan →</a>
+    <button class="ghost" id="again">Play again</button>
+  </section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  const SUBJECTS = { junior: ['Maths', 'Science'], senior: ['Physics', 'Chemistry', 'Maths', 'Biology', 'Accountancy', 'Economics'] };
+  const EMOJI = { Maths: '📐', Science: '🔬', Physics: '⚛️', Chemistry: '🧪', Biology: '🧬', Accountancy: '📊', Economics: '📈' };
+  const TOPIC = {
+    9:  { Maths: 'Polynomials', Science: 'Atoms & Molecules' },
+    10: { Maths: 'Trigonometry', Science: 'Electricity' },
+    11: { Physics: 'Laws of Motion', Chemistry: 'Mole Concept', Maths: 'Trigonometric Functions', Biology: 'Cell Cycle', Accountancy: 'Bank Reconciliation', Economics: 'Central Tendency' },
+    12: { Physics: 'Electromagnetic Induction', Chemistry: 'Electrochemistry', Maths: 'Integrals', Biology: 'Molecular Basis of Inheritance', Accountancy: 'Partnership', Economics: 'National Income' }
+  };
+  const NOISE = [
+    { ic: '📸', bg: '#E1306C', app: 'Reels', msg: 'Aarav posted 3 new reels 👀' },
+    { ic: '🎮', bg: '#7C3AED', app: 'Game', msg: 'Your squad is online. One more match?' },
+    { ic: '🛍️', bg: '#F97316', app: 'Shopping', msg: 'Flash sale! 70% off sneakers — 10 mins left' },
+    { ic: '💬', bg: '#22C55E', app: 'Class group', msg: '147 new messages in "chill zone 😎"' },
+    { ic: '📺', bg: '#EF4444', app: 'Streaming', msg: 'New episode just dropped. Watch now?' }
+  ];
+  const USEFUL = [
+    s => ({ ic: '📝', bg: '#3B3FA8', app: 'Loam', msg: `Your worksheet for ${TOPIC[s.cls][s.subj]} is ready`, tag: true }),
+    s => ({ ic: '📈', bg: '#3B3FA8', app: 'Loam', msg: `You can win back marks in ${s.subj}. 10 mins today?` }),
+    s => ({ ic: '🧑‍🏫', bg: '#0EA5E9', app: 'School', msg: `${s.subj} doubt session moved to 4 PM today` })
+  ];
+  const N = 3;
+  const $ = id => document.getElementById(id);
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const s = { cls: null, subj: null };
+  let deck, i, res, busy, clockT, wallBlob;
+
+  function show(id) { document.querySelectorAll('.view').forEach(v => v.classList.remove('on')); $(id).classList.add('on'); }
+  function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2400); }
+  function shuffle(a) { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+
+  /* setup */
+  function chips(el, list, key, label) {
+    el.innerHTML = '';
+    list.forEach(v => {
+      const b = document.createElement('button'); b.className = 'chip' + (s[key] === v ? ' sel' : ''); b.type = 'button';
+      b.textContent = label ? label(v) : v;
+      b.onclick = () => { s[key] = v; if (key === 'cls') { const l = s.cls <= 10 ? SUBJECTS.junior : SUBJECTS.senior; if (!l.includes(s.subj)) s.subj = null; } setup(); };
+      el.appendChild(b);
+    });
+  }
+  function setup() {
+    chips($('classChips'), [9, 10, 11, 12], 'cls', v => 'Class ' + v);
+    $('qSubj').classList.toggle('off', !s.cls);
+    if (s.cls) chips($('subjChips'), s.cls <= 10 ? SUBJECTS.junior : SUBJECTS.senior, 'subj', v => EMOJI[v] + ' ' + v);
+    $('start').disabled = !(s.cls && s.subj);
+  }
+  setup();
+
+  /* lock screen */
+  function tickClock() {
+    const d = new Date();
+    $('clock').textContent = d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true }).replace(/\s?[ap]m/i, '');
+    $('date').textContent = d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
+  }
+  $('start').onclick = start;
+  async function start() {
+    i = 0; res = [];
+    const noise = shuffle(NOISE).slice(0, 2).map(n => ({ ...n, good: false }));
+    const use = { ...shuffle(USEFUL)[0](s), good: true };
+    deck = shuffle([...noise, use]);
+    $('stack').innerHTML = ''; $('fb').textContent = '';
+    tickClock(); clearInterval(clockT); clockT = setInterval(tickClock, 15000);
+    show('lock');
+    await sleep(500); next();
+  }
+  function next() {
+    const n = deck[i]; busy = false;
+    [...$('pips').children].forEach((p, k) => p.className = k < i ? (res[k] ? 'y' : 'n') : k === i ? 'cur' : '');
+    $('stack').innerHTML = `<div class="notif" id="cur"><div class="ic" style="background:${n.bg}">${n.ic}</div><div style="flex:1"><div class="app-n"><span>${n.app}</span><span>now</span></div><div class="msg">${n.msg}${n.tag ? ' <span class="new">NEW</span>' : ''}</div></div></div>`;
+    $('fb').textContent = '';
+    $('sil').disabled = $('opn').disabled = false;
+    if (navigator.vibrate) navigator.vibrate(10);
+  }
+  async function act(open) {
+    if (busy) return; busy = true;
+    $('sil').disabled = $('opn').disabled = true;
+    const n = deck[i], ok = open === n.good; res.push(ok);
+    $('cur').classList.add(open ? 'opened' : 'gone');
+    [...$('pips').children][i].className = ok ? 'y' : 'n';
+    $('fb').innerHTML = n.good
+      ? (ok ? '✅ Good call — that one actually helps.' : '😬 That one was worth opening — it helps you prep.')
+      : (ok ? '✅ Silenced. Focus protected.' : '😅 Oops — 20 minutes gone. Happens to everyone.');
+    i++;
+    await sleep(1500);
+    if (i < N) next(); else finish();
+  }
+  $('sil').onclick = () => act(false);
+  $('opn').onclick = () => act(true);
+
+  /* result + wallpaper */
+  async function finish() {
+    clearInterval(clockT);
+    const score = res.filter(Boolean).length;
+    const [t, sub] = score === 3 ? ['Fully locked in 🔒', 'Zero distractions got through. Main character energy.']
+      : score === 2 ? ['Almost locked in 🔐', 'One slipped through — still a solid lock-in.']
+      : ['Locking in… loading ⏳', 'Notifications are tough. That\'s why the plan below helps.'];
+    $('score').textContent = score + '/3 calls right ↓';
+    $('rt').textContent = t; $('rs').textContent = sub + ' Here\'s your wallpaper:';
+    show('done');
+    wallBlob = await wallpaper();
+    $('wallimg').src = URL.createObjectURL(wallBlob);
+  }
+  $('again').onclick = () => { show('intro'); };
+
+  async function wallpaper() {
+    await document.fonts.ready;
+    const W = 1170, H = 2532, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, W * .4, H); g.addColorStop(0, '#4B2C91'); g.addColorStop(.45, '#2E2A7A'); g.addColorStop(1, '#16182B');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.fillStyle = 'rgba(255,216,77,.9)'; x.beginPath(); x.arc(W - 40, 1050, 260, 0, 7); x.fill();
+    x.fillStyle = 'rgba(46,91,186,.55)'; x.beginPath(); x.arc(60, 1300, 200, 0, 7); x.fill();
+    // top ~38% left clear for the phone's own clock
+    x.fillStyle = '#fff'; x.font = '800 120px "Bricolage Grotesque", sans-serif'; x.fillText('LOCKED IN 🔒', 90, 1080);
+    x.font = '600 52px Inter, sans-serif'; x.fillStyle = 'rgba(255,255,255,.85)';
+    x.fillText(`${s.subj} · Class ${s.cls}`, 94, 1170);
+    // plan card
+    rr(x, 70, 1260, W - 140, 1020, 60); x.fillStyle = 'rgba(255,255,255,.1)'; x.fill();
+    x.strokeStyle = 'rgba(255,255,255,.18)'; x.lineWidth = 3; x.stroke();
+    x.fillStyle = '#FFD84D'; x.font = '700 40px Inter, sans-serif'; x.fillText('7-DAY LOCK-IN · ' + TOPIC[s.cls][s.subj].toUpperCase(), 130, 1350, W - 260);
+    const plan = [['Mon', 'Revise key formulas & terms'], ['Tue', '5 practice questions'], ['Wed', 'Redo one answer, every step'], ['Thu', 'Units & signs check'], ['Fri', '1 timed question'], ['Sat', 'Explain it to a friend'], ['Sun', 'Rest + 10-min recap']];
+    plan.forEach(([d, t], k) => {
+      const y = 1450 + k * 112;
+      x.fillStyle = 'rgba(255,255,255,.12)'; rr(x, 130, y - 58, 120, 76, 20); x.fill();
+      x.fillStyle = '#fff'; x.font = '800 40px "Bricolage Grotesque", sans-serif'; x.fillText(d, 150, y - 6);
+      x.font = '500 46px Inter, sans-serif'; x.fillStyle = 'rgba(255,255,255,.92)'; x.fillText(t, 285, y - 4, W - 420);
+    });
+    x.fillStyle = 'rgba(255,255,255,.7)'; x.font = '500 38px Inter, sans-serif'; x.fillText('15 focused minutes a day. That\'s it.', 130, 2235);
+    x.fillStyle = '#fff'; x.font = '700 64px "Zilla Slab", Georgia, serif'; x.fillText('Loam', 90, 2420);
+    x.fillStyle = 'rgba(255,255,255,.6)'; x.font = '500 34px Inter, sans-serif'; x.fillText('loam-lock-in.vercel.app', W - 90 - x.measureText('loam-lock-in.vercel.app').width, 2412);
+    return new Promise(r => c.toBlob(r, 'image/png'));
+  }
+  function rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+
+  $('save').onclick = async () => {
+    if (!wallBlob) return;
+    const file = new File([wallBlob], 'loam-lock-in-wallpaper.png', { type: 'image/png' });
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: 'Locked in 🔒 Get yours: ' + location.origin + location.pathname }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(wallBlob); a.download = 'loam-lock-in-wallpaper.png'; a.click();
+    toast('Saved! Set it as your lock screen 🔒');
+  };
+</script>
+</body>
+</html>
